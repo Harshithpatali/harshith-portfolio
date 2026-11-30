@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Runnable PostgreSQL query examples for e-commerce revenue, cohorts, repeat purchases, product ranking and rolling metrics."><meta name="theme-color" content="#f5f3ed"><title>SQL Analytics Showcase · Harshith Devaraja</title><link rel="canonical" href="https://harshithpatali.github.io/harshith-portfolio/sql-showcase.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet"><style>:root{--paper:#f5f3ed;--surface:#fffefa;--ink:#202821;--muted:#626b63;--line:#d8dcd3;--green:#315a43;--rust:#a95e45;--sans:"DM Sans",Arial,sans-serif;--serif:"Newsreader",Georgia,serif;--mono:"DM Mono",monospace}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans)}a{color:var(--green)}.wrap{width:min(980px,calc(100% - 36px));margin:auto}header{border-bottom:1px solid var(--line);padding:17px 0}.nav{display:flex;justify-content:space-between;gap:15px;align-items:center}.brand,.eyebrow,.meta,.tag,button{font:500 .68rem var(--mono);letter-spacing:.06em}.brand{text-decoration:none;color:var(--ink)}.eyebrow{color:var(--green);text-transform:uppercase;margin-top:48px}.back{font:500 .68rem var(--mono);text-decoration:none}.hero{padding:10px 0 34px;border-bottom:1px solid var(--line)}h1{font:500 clamp(2.8rem,7vw,5.2rem)/.98 var(--serif);letter-spacing:-.05em;max-width:850px;margin:17px 0}.lead{font-size:1.04rem;color:#4d584f;max-width:780px}.meta{color:var(--muted);display:flex;flex-wrap:wrap;gap:9px 18px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}.btn{display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:3px;text-decoration:none;font:500 .68rem var(--mono)}.btn.primary{background:var(--green);color:white;border-color:var(--green)}section{padding:30px 0;border-bottom:1px solid var(--line)}h2{font:500 2rem/1.1 var(--serif);letter-spacing:-.03em;margin:0 0 15px}h3{font:500 1.25rem var(--serif);margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel{background:var(--surface);border:1px solid var(--line);padding:19px;min-width:0}.panel p,li{color:var(--muted);font-size:.87rem}.metric{font:500 2rem var(--serif);color:var(--green)}.label{font:500 .62rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.note{border-left:2px solid var(--rust);background:#f7f1ed;padding:12px 15px;color:#66554d;font-size:.82rem}.chart{background:var(--surface);border:1px solid var(--line);padding:17px;overflow:auto}.chart svg{width:100%;height:auto;min-width:300px}.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}.tabs button{border:1px solid var(--line);background:transparent;padding:9px 12px;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}pre{white-space:pre;overflow:auto;background:#202d26;color:#f4f2eb;padding:17px;border-radius:3px;font: .75rem/1.7 ui-monospace,monospace}footer{padding:26px 0;color:var(--muted);font: .62rem var(--mono)}@media(max-width:650px){.grid{grid-template-columns:1fr}.eyebrow{margin-top:32px}}</style></head><body><header><div class="wrap nav"><a class="brand" href="index.html">HD / HARSHITH DEVARAJA</a><a class="back" href="index.html">← PORTFOLIO HOME</a></div></header><main class="wrap"><div class="eyebrow">TECHNICAL SHOWCASE / SQL</div><div class="hero"><h1>SQL for questions that matter.</h1><p class="lead">A small, runnable query library based on the public Olist schema. Choose a business question, inspect the PostgreSQL query, copy it into your SQL client and interpret the output in context. These examples are templates, not live query results.</p><div class="meta"><span>PostgreSQL</span><span>CTEs · Window functions · Aggregations</span><span>Olist public dataset</span></div><div class="actions"><a class="btn primary" href="https://github.com/Harshithpatali/brazilian-ecommerce-data-science" target="_blank" rel="noopener">Dataset and project SQL ↗</a><a class="btn" href="case-study-olist.html">Read e-commerce case study ↗</a></div></div>
+<section><h2>Choose an analytical question</h2><div class="tabs" role="group" aria-label="Choose SQL example"><button data-query="monthly" aria-pressed="true">Monthly revenue</button><button data-query="cohort" aria-pressed="false">Cohort retention</button><button data-query="repeat" aria-pressed="false">Repeat purchase</button><button data-query="ranking" aria-pressed="false">Product ranking</button><button data-query="rolling" aria-pressed="false">Rolling revenue</button></div><div class="panel"><div class="label" id="queryTitle">01 / Monthly revenue</div><p id="queryDescription">Aggregate payments at the order grain before joining to orders to avoid multiplying revenue across order-item rows.</p><pre><code id="sqlCode">WITH payment_by_order AS (
+    SELECT order_id, SUM(payment_value) AS paid_amount
+    FROM order_payments
+    GROUP BY order_id
+)
+SELECT
+    DATE_TRUNC('month', o.order_purchase_timestamp)::date AS month,
+    COUNT(DISTINCT o.order_id) AS orders,
+    SUM(p.paid_amount) AS gross_payment_value
+FROM orders o
+JOIN payment_by_order p USING (order_id)
+WHERE o.order_status = 'delivered'
+GROUP BY 1
+ORDER BY 1;</code></pre><button class="btn primary" id="copySql" type="button">Copy SQL</button><span id="copyStatus" class="meta" role="status" aria-live="polite"></span></div></section>
+<section><h2>How to read the result</h2><div class="grid"><article class="panel"><h3>Check the grain</h3><p>Ask what one row represents before joining tables. Aggregate one-to-many tables before joining when necessary.</p></article><article class="panel"><h3>Define the metric</h3><p>Payment value, item revenue and delivered-order revenue are different measures. Name the metric precisely.</p></article><article class="panel"><h3>Respect time</h3><p>Use purchase timestamps for cohort assignment, and avoid using information that would not have been known at the prediction cutoff.</p></article><article class="panel"><h3>Validate the output</h3><p>Reconcile counts and totals against source tables, inspect nulls and test edge cases such as cancelled orders.</p></article></div><p class="note">Schema assumption: standard Olist table names such as <code>orders</code>, <code>order_payments</code>, <code>customers</code>, <code>order_items</code> and <code>products</code>. If your local import renamed columns or tables, adjust the query accordingly. Queries are read-only and are not executed on this website.</p></section>
+<script>
+(()=>{const examples={
+monthly:{title:'01 / Monthly revenue',desc:'Aggregate payments at the order grain before joining to orders to avoid multiplying revenue across order-item rows.',sql:`WITH payment_by_order AS (
+    SELECT order_id, SUM(payment_value) AS paid_amount
+    FROM order_payments
+    GROUP BY order_id
+)
+SELECT
+    DATE_TRUNC('month', o.order_purchase_timestamp)::date AS month,
+    COUNT(DISTINCT o.order_id) AS orders,
+    SUM(p.paid_amount) AS gross_payment_value
+FROM orders o
+JOIN payment_by_order p USING (order_id)
+WHERE o.order_status = 'delivered'
+GROUP BY 1
+ORDER BY 1;`},
+cohort:{title:'02 / Monthly cohort retention',desc:'Assign each customer to their first purchase month, then count customers returning in later calendar months.',sql:`WITH customer_orders AS (
+    SELECT
+        c.customer_unique_id,
+        DATE_TRUNC('month', o.order_purchase_timestamp)::date AS order_month
+    FROM orders o
+    JOIN customers c USING (customer_id)
+    WHERE o.order_status = 'delivered'
+),
+first_purchase AS (
+    SELECT customer_unique_id, MIN(order_month) AS cohort_month
+    FROM customer_orders
+    GROUP BY customer_unique_id
+)
+SELECT
+    f.cohort_month,
+    o.order_month,
+    (
+      (EXTRACT(YEAR FROM o.order_month) - EXTRACT(YEAR FROM f.cohort_month)) * 12
+      + EXTRACT(MONTH FROM o.order_month) - EXTRACT(MONTH FROM f.cohort_month)
+    )::int AS months_since_first,
+    COUNT(DISTINCT o.customer_unique_id) AS active_customers
+FROM customer_orders o
+JOIN first_purchase f USING (customer_unique_id)
+GROUP BY 1, 2
+ORDER BY 1, 2;`},
+repeat:{title:'03 / Repeat-purchase rate',desc:'Measure the share of unique customers with at least two delivered orders. The denominator uses unique customer IDs, not customer account rows.',sql:`WITH customer_order_counts AS (
+    SELECT
+        c.customer_unique_id,
+        COUNT(DISTINCT o.order_id) AS delivered_orders
+    FROM orders o
+    JOIN customers c USING (customer_id)
+    WHERE o.order_status = 'delivered'
+    GROUP BY c.customer_unique_id
+)
+SELECT
+    COUNT(*) AS customers,
+    COUNT(*) FILTER (WHERE delivered_orders >= 2) AS repeat_customers,
+    ROUND(
+      100.0 * COUNT(*) FILTER (WHERE delivered_orders >= 2)
+      / NULLIF(COUNT(*), 0), 2
+    ) AS repeat_customer_pct
+FROM customer_order_counts;`},
+ranking:{title:'04 / Top product categories',desc:'Aggregate item-level revenue by product category. This is item price plus freight; decide whether freight belongs in your business definition before comparing categories.',sql:`SELECT
+    p.product_category_name,
+    COUNT(DISTINCT oi.order_id) AS orders,
+    SUM(oi.price) AS item_revenue,
+    SUM(oi.freight_value) AS freight_value,
+    SUM(oi.price + oi.freight_value) AS item_plus_freight
+FROM order_items oi
+JOIN products p USING (product_id)
+GROUP BY p.product_category_name
+HAVING COUNT(DISTINCT oi.order_id) >= 50
+ORDER BY item_revenue DESC
+LIMIT 15;`},
+rolling:{title:'05 / Three-month rolling revenue',desc:'First aggregate payment values monthly, then use a window frame to calculate a rolling three-month total.',sql:`WITH payment_by_order AS (
+    SELECT order_id, SUM(payment_value) AS paid_amount
+    FROM order_payments
+    GROUP BY order_id
+),
+monthly AS (
+    SELECT
+        DATE_TRUNC('month', o.order_purchase_timestamp)::date AS month,
+        SUM(p.paid_amount) AS revenue
+    FROM orders o
+    JOIN payment_by_order p USING (order_id)
+    WHERE o.order_status = 'delivered'
+    GROUP BY 1
+)
+SELECT
+    month,
+    revenue,
+    SUM(revenue) OVER (
+      ORDER BY month
+      ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+    ) AS rolling_3_month_revenue
+FROM monthly
+ORDER BY month;`}};
+const buttons=[...document.querySelectorAll('[data-query]')],code=document.getElementById('sqlCode');function show(k){const x=examples[k];document.getElementById('queryTitle').textContent=x.title;document.getElementById('queryDescription').textContent=x.desc;code.textContent=x.sql;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.query===k)));document.getElementById('copyStatus').textContent=''}buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.query)));document.getElementById('copySql').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(code.textContent);document.getElementById('copyStatus').textContent='Copied.'}catch(e){document.getElementById('copyStatus').textContent='Clipboard unavailable; select and copy the query.'}})})();</script></main><footer><div class="wrap">© 2026 HARSHITH DEVARAJA · <a href="index.html">Portfolio</a> · <a href="resume.html">Résumé</a> · <a href="mailto:harshikollur302@gmail.com">Contact</a></div></footer></body></html>
