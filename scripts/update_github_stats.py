@@ -105,7 +105,7 @@ def main():
         {
             "date": day["date"],
             "count": day["contributionCount"],
-            "level": day["contributionLevel"].lower(),
+            "level": {"NONE": "0", "FIRST_QUARTILE": "1", "SECOND_QUARTILE": "2", "THIRD_QUARTILE": "3", "FOURTH_QUARTILE": "4"}.get(day["contributionLevel"], "0"),
         }
         for week in calendar["weeks"]
         for day in week["contributionDays"]
