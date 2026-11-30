@@ -209,10 +209,10 @@ footer{padding:25px 0 35px;border-top:1px solid var(--line);font:500 .58rem var(
 <main id="main">
 <section class="hero wrap" id="top">
  <div>
-  <div class="eyebrow">Data science · Statistics · Decision science</div>
+  <div class="eyebrow">Data science · Statistics · Applied AI</div>
   <h1>Statistics first. <em>Better decisions follow.</em></h1>
   <p class="hero-intro">I’m Harshith Devaraja, an M.Sc. Applied Mathematics &amp; Computing graduate focused on statistical inference, experimentation and customer analytics. I use Python and SQL to build evidence-led analyses, validate predictive models and connect quantitative findings to business decisions.</p>
-  <div class="hero-meta"><span>Karnataka, India</span><span>Open to Data Scientist, Decision Science &amp; Analytics roles</span></div>
+  <div class="hero-meta"><span>Karnataka, India</span><span>Open to Data Science, Analytics &amp; Applied AI roles</span></div>
   <div class="hero-actions"><a class="button primary" href="#featured">Explore selected work <span>↓</span></a><a class="button" href="resume.html">View résumé ↗</a><a class="button" href="mailto:harshikollur302@gmail.com">Get in touch ↗</a></div>
  </div>
  <div class="hero-art" aria-label="A diagram illustrating the portfolio's approach from raw data to decisions">
@@ -240,87 +240,79 @@ footer{padding:25px 0 35px;border-top:1px solid var(--line);font:500 .58rem var(
  </div>
 </section>
 <div class="wrap stats" aria-label="Portfolio summary">
- <div class="stat"><strong>4</strong><span>Flagship case studies</span></div>
- <div class="stat"><strong>15</strong><span>Projects in the index</span></div>
+ <div class="stat"><strong>3</strong><span>Flagship case studies</span></div>
+ <div class="stat"><strong>17</strong><span>Projects in the index</span></div>
  <div class="stat"><strong>1</strong><span>Active research direction</span></div>
 </div>
 
 <section id="featured" class="featured">
  <div class="wrap">
   <div class="section-heading">
-   <div><div class="eyebrow">01 / Selected work</div><h2>Four projects, examined closely.</h2></div>
-   <p>These projects show how I approach data problems: frame the decision, understand the data, apply statistical reasoning, validate against a baseline and communicate the limits.</p>
+   <div><div class="eyebrow">01 / Selected work</div><h2>Three projects, examined closely.</h2></div>
+   <p>A focused selection across retail forecasting, causal customer growth and SQL-first e-commerce analytics. Each case study includes its evaluation context and the limits of what the evidence supports.</p>
   </div>
   <div class="feature-grid">
  <article class="feature">
   <div>
-   <div class="feature-label">01 · Customer intelligence / graph analytics</div>
-   <h3>Customer Intelligence &amp; Graph Anomaly Lab</h3>
-   <p>A customer investigation workspace built from behavioural profiles and entity relationships. It combines customer-level summaries, K-means segmentation, a cohort-relative behaviour index, Isolation Forest and Local Outlier Factor anomaly ranking, and a sampled user–device–IP graph. Analysts can move from a segment-level signal to a customer history and then inspect shared entities that may explain the connection.</p>
+   <div class="feature-label">01 · Retail analytics / demand forecasting</div>
+   <h3>FreshRetailNet Demand Intelligence</h3>
+   <p>An end-to-end demand forecasting and inventory intelligence product built around FreshRetailNet. The workflow covers data preparation, full-population analysis, feature engineering, global forecasting, uncertainty estimates and inventory-policy evaluation, with a Streamlit interface and FastAPI backend.</p>
    <div class="feature-metrics">
-    <div><strong>50K</strong><span>Transaction input cap</span></div>
-    <div><strong>60 / 40</strong><span>Isolation Forest / LOF</span></div>
-    <div><strong>100K</strong><span>Maximum graph edges</span></div>
+    <div><strong>30,490</strong><span>Item–store series</span></div>
+    <div><strong>30.96%</strong><span>Validation WAPE</span></div>
+    <div><strong>32.42%</strong><span>Evaluation WAPE</span></div>
    </div>
-   <p class="feature-detail"><b>Scope:</b> eight dashboard workspaces cover overview, Customer 360, customer exploration, segmentation, graph intelligence, anomaly review, executive export and methodology. Purchase timelines retain up to 50 recent transactions per customer.</p>
-   <p class="feature-detail"><b>Analytical design:</b> the anomaly score blends Isolation Forest percentile (60%) with LOF percentile (40%). A separate 0–100 behavioural risk index is heuristic and excluded from anomaly model inputs to avoid circularity.</p>
-   <div class="caveat"><b>Interpretation:</b> the historical fraud class is dropped from the current unsupervised workflow. Risk and anomaly outputs are cohort-relative investigation signals—not calibrated fraud probabilities or evidence of wrongdoing. They should not be used alone to block or penalise customers.</div>
-   <div class="feature-links"><a href="https://github.com/Harshithpatali/Graph-anomaly-supervised-neural-prediction" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://graph-anomaly-supervised-neural-prediction-v1.streamlit.app/" target="_blank" rel="noopener noreferrer">Live dashboard ↗</a></div>
+   <p class="feature-detail"><b>Forecast evaluation:</b> validation MAE was 0.3489 versus 0.4747 for the seasonal lag-7 baseline; evaluation MAE was 0.3868 versus 0.4991. WAPE was 30.958% versus 42.115% on validation and 32.423% versus 41.831% on the evaluation period.</p>
+   <p class="feature-detail"><b>Decision layer:</b> the project extends beyond point forecasts with calibrated quantile intervals and inventory simulations, making forecast uncertainty visible in replenishment decisions.</p>
+   <div class="caveat"><b>Interpretation:</b> inventory outcomes depend on the simulation's stated cost and service assumptions. They are experimental policy comparisons, not guaranteed savings for a retailer.</div>
+   <div class="feature-links"><a href="https://github.com/Harshithpatali/freshretailnet-demand-intelligence" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://freshretailnet-demand-intelligence-v1.streamlit.app/" target="_blank" rel="noopener noreferrer">Live dashboard ↗</a></div>
   </div>
   <div class="feature-art">
-   <svg viewBox="0 0 480 280" role="img" aria-label="Illustrative user device and IP graph showing shared entities">
-    <g stroke="#8ca08b" stroke-width="1.4" fill="none"><path d="M65 75 L185 42 L318 86 L410 177 L292 230 L128 203 L65 75 M185 42 L292 230 M65 75 L128 203 M318 86 L128 203 M410 177 L185 42 M318 86 L292 230 M185 42 L318 86"/></g>
-    <g fill="#315a43"><circle cx="65" cy="75" r="8"/><circle cx="185" cy="42" r="7"/><circle cx="318" cy="86" r="9"/><circle cx="410" cy="177" r="7"/><circle cx="292" cy="230" r="8"/><circle cx="128" cy="203" r="7"/></g>
-    <g fill="#a95e45"><circle cx="240" cy="137" r="14"/><circle cx="240" cy="137" r="23" fill="none" stroke="#a95e45" stroke-width="1.3"/></g>
-    <g fill="#68766a" font-family="DM Mono,monospace" font-size="10"><text x="28" y="57">USER</text><text x="160" y="23">DEVICE</text><text x="321" y="65">IP NODE</text><text x="254" y="132">SHARED</text><text x="255" y="144">ENTITY</text><text x="22" y="265">RELATIONSHIPS ARE CONTEXT, NOT PROOF</text></g>
+   <svg viewBox="0 0 480 250" role="img" aria-label="Illustration of retail demand forecasting, prediction intervals and inventory decisions">
+    <g stroke="#cbd5c8" stroke-width="1"><path d="M35 35V205H450M35 75H450M35 115H450M35 155H450" fill="none" stroke-dasharray="3 5"/></g>
+    <path d="M45 155 C85 145 95 120 130 130 S180 92 215 110 S265 80 300 92 S350 55 385 74 S420 50 445 58 L445 115 C420 110 405 130 385 125 S335 150 300 137 S250 155 215 148 S165 168 130 160 S80 185 45 178Z" fill="#dce6d8" opacity=".9"/>
+    <path d="M45 167 C85 160 95 132 130 145 S180 112 215 128 S265 100 300 112 S350 76 385 95 S420 72 445 83" fill="none" stroke="#315a43" stroke-width="2.5"/>
+    <path d="M45 182 C85 175 95 158 130 165 S180 143 215 153 S265 132 300 140 S350 115 385 128 S420 110 445 118" fill="none" stroke="#a95e45" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <g fill="#315a43" font-family="DM Mono,monospace" font-size="10"><text x="40" y="23">DEMAND / FORECAST INTERVAL</text><text x="40" y="229">HISTORICAL SIGNAL</text><text x="440" y="229" text-anchor="end">REPLENISHMENT DECISION</text></g>
    </svg>
-   <p class="visual-caption">Relationship exploration is bounded and descriptive; edges do not establish causation.</p>
+   <p class="visual-caption">Conceptual view of a point forecast and uncertainty band; not a reproduced evaluation chart.</p>
   </div>
  </article>
  <article class="feature">
   <div>
-   <div class="feature-label">02 · SQL / customer analytics</div>
+   <div class="feature-label">02 · Causal AI / customer growth</div>
+   <h3>Causal AI Customer Growth &amp; Revenue Intelligence</h3>
+   <p>A customer-growth decision platform exploring how causal analysis can support revenue and marketing decisions. The project brings the focus from descriptive customer reporting toward understanding which interventions may influence customer outcomes.</p>
+   <p class="feature-detail"><b>Focus:</b> customer analytics, causal modelling and decision support, presented as an applied platform rather than a claim of proven incremental revenue.</p>
+   <p class="feature-detail"><b>Why it matters:</b> predictive propensity and causal response answer different questions. A useful growth workflow needs to distinguish who is likely to act from whose behaviour may change under an intervention.</p>
+   <div class="caveat"><b>Evaluation note:</b> no realised revenue lift or commercial impact is claimed here. Causal estimates require a defensible identification strategy and appropriate experimental or observational validation.</div>
+   <div class="feature-links"><a href="https://github.com/Harshithpatali/causal-ai-customer-growth-intelligence" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://causal-ai-customer-growth-intelligence.streamlit.app/" target="_blank" rel="noopener noreferrer">Live dashboard ↗</a></div>
+  </div>
+  <div class="feature-art">
+   <svg viewBox="0 0 480 250" role="img" aria-label="Conceptual causal decision flow from customer groups through intervention comparison to business action">
+    <g font-family="DM Mono,monospace" font-size="10" text-anchor="middle">
+     <rect x="18" y="65" width="118" height="90" rx="3" fill="#edf0e8" stroke="#cbd5c8"/><text x="77" y="93" fill="#315a43">CUSTOMERS</text><text x="77" y="116" fill="#28342b">Baseline</text><text x="77" y="135" fill="#788276" font-size="8">behaviour</text>
+     <rect x="180" y="65" width="118" height="90" rx="3" fill="#f4eee4" stroke="#ded1bc"/><text x="239" y="93" fill="#a95e45">INTERVENTION</text><text x="239" y="116" fill="#28342b">Compare</text><text x="239" y="135" fill="#788276" font-size="8">counterfactual</text>
+     <rect x="342" y="65" width="120" height="90" rx="3" fill="#e9eef0" stroke="#c9d3d7"/><text x="402" y="93" fill="#49677e">DECISION</text><text x="402" y="116" fill="#28342b">Prioritise</text><text x="402" y="135" fill="#788276" font-size="8">with evidence</text>
+    </g>
+    <g stroke="#78907a" stroke-width="1.7" fill="none"><path d="M136 110H174 M298 110H336"/><path d="M168 104L175 110L168 116 M330 104L337 110L330 116"/></g>
+    <path d="M77 177V196H402V177" fill="none" stroke="#bdc8bb" stroke-dasharray="3 5"/>
+    <g fill="#6b776c" font-family="DM Mono,monospace" font-size="9"><text x="77" y="215" text-anchor="middle">OBSERVE</text><text x="239" y="215" text-anchor="middle">ESTIMATE</text><text x="402" y="215" text-anchor="middle">ACT</text></g>
+   </svg>
+   <p class="visual-caption">Conceptual causal workflow; not a claim of measured campaign impact.</p>
+  </div>
+ </article>
+ <article class="feature">
+  <div>
+   <div class="feature-label">03 · SQL / customer analytics</div>
    <h3>Brazilian E-commerce Intelligence</h3>
-   <p>A SQL-first marketplace analytics product over the public Olist dataset (~100K orders). The data model respects source-table grain, aggregates item and payment facts before joining, and uses the stable <code>customer_unique_id</code> for customer-level analysis.</p>
+   <p>A SQL-first marketplace analytics product over the public Olist dataset. The data model respects source-table grain, aggregates item and payment facts before joining, and uses the stable customer identifier for customer-level analysis.</p>
    <div class="feature-metrics">
     <div><strong>16</strong><span>SQL build stages</span></div><div><strong>20+</strong><span>Analytics tables / views</span></div><div><strong>57</strong><span>Point-in-time features</span></div>
    </div>
-   <p class="feature-detail"><b>Product scope:</b> seven dashboard pages cover executive KPIs, customers/RFM, retention cohorts, products, sellers, delivery and second-purchase propensity. The analysis adds Kaplan–Meier time-to-second-purchase, statistical testing and a scenario-based campaign simulator.</p>
-   <p class="feature-detail"><b>Model scope:</b> 180-day historical features predict a second delivered purchase in the next 90 days. Evaluation uses date-grouped temporal folds, a 90-day purge, a separate validation threshold and an untouched chronological holdout.</p>
-   <div class="caveat"><b>Holdout finding:</b> on 143,208 test snapshots, PR-AUC was 0.01048 versus 0.01665 for lifetime-frequency ranking. At 5%, 10% and 20% campaign capacity, model precision (1.21%, 1.01%, 0.87%) did not beat baseline precision (1.69%, 1.21%, 0.88%). The artifact is correctly marked <b>research-only</b>; the stronger result is the SQL and customer analytics platform, not the churn predictor.</div>
+   <p class="feature-detail"><b>Product scope:</b> seven dashboard pages cover executive KPIs, RFM, retention cohorts, products, sellers, delivery and second-purchase propensity. The analysis also includes Kaplan–Meier time-to-second-purchase and statistical testing.</p>
+   <div class="caveat"><b>Holdout finding:</b> the second-purchase model did not beat the lifetime-frequency baseline on the untouched chronological holdout. It is marked research-only; the strongest contribution is the SQL and customer analytics platform.</div>
    <div class="feature-links"><a href="https://github.com/Harshithpatali/brazilian-ecommerce-data-science" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://olist-ecommerce-ds.streamlit.app/" target="_blank" rel="noopener noreferrer">Live dashboard ↗</a></div>
-   <details><summary>Data modelling and validation notes</summary><p class="detail-text">The 16 SQL stages include source profiling, data quality, order-grain modelling, KPIs, customer analytics, cohort retention, product/seller/delivery analysis, statistical analysis, point-in-time features, reporting and validation. Item and payment rows are aggregated separately to prevent many-to-many multiplication. Customer-level validation checks timestamp availability, target recomputation, snapshot uniqueness and label-window completeness.</p></details>
-  </div>
- </article>
- <article class="feature">
-  <div>
-   <div class="feature-label">03 · Causal inference / uplift modelling</div>
-   <h3>Causal Uplift Marketing Optimization</h3>
-   <p>A decision-science project using the 64,000-customer Hillstrom randomized email experiment. It compares treatment arms, estimates average effects and trains uplift models to rank customers by estimated heterogeneous treatment response.</p>
-   <div class="feature-metrics">
-    <div><strong>64K</strong><span>Randomized customers</span></div>
-    <div><strong>0.002054</strong><span>Best held-out AUUC</span></div>
-    <div><strong>0.004129</strong><span>Best held-out Qini</span></div>
-   </div>
-   <p class="feature-detail"><b>Methods:</b> ATE analysis, T-Learner / two-model uplift, class transformation, LightGBM, Qini, AUUC and uplift-at-depth comparisons.</p>
-   <div class="caveat"><b>Interpretation:</b> customer-level uplift scores are estimated heterogeneous treatment effects, not directly observed individual effects. Policy estimates are based on the evaluation sample; campaign costs are unavailable, so the project does not claim realised net profit.</div>
-   <div class="feature-links"><a href="https://github.com/Harshithpatali/causal-uplift-marketing-optimization" target="_blank" rel="noopener noreferrer">Repository ↗</a></div>
-  </div>
- </article>
- <article class="feature">
-  <div>
-   <div class="feature-label">04 · Forecasting / operations research</div>
-   <h3>Retail Demand &amp; Inventory Optimization</h3>
-   <p>A forecasting-to-decision workflow on the M5 retail dataset. It benchmarks global demand models against simple baselines, estimates uncertainty from out-of-sample residuals and evaluates a periodic-review inventory policy through simulation.</p>
-   <div class="feature-metrics">
-    <div><strong>200</strong><span>Item–store series</span></div>
-    <div><strong>−16.21%</strong><span>Modelled total cost</span></div>
-    <div><strong>+2.46 pp</strong><span>Service-level change</span></div>
-   </div>
-   <p class="feature-detail"><b>Forecast validation:</b> XGBoost achieved 28.08% WAPE on the validation period, 59.2% lower than the naive baseline. The prepared modelling subset contains 388,200 feature rows.</p>
-   <p class="feature-detail"><b>Decision evaluation:</b> on the held-out inventory simulation, the selected policy reduced modelled total cost by 16.21%, reduced stockout units by 30.65% and raised service level from 91.96% to 94.42%.</p>
-   <div class="caveat"><b>Assumptions:</b> inventory costs, lead time and review period are documented demonstration inputs, not calibrated economics or guaranteed savings for a real retailer.</div>
-   <div class="feature-links"><a href="https://github.com/Harshithpatali/retail-demand-inventory-optimization" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://retail-demand-inventory-optimization-v1.streamlit.app/" target="_blank" rel="noopener noreferrer">Dashboard ↗</a><a href="https://retail-demand-inventory-optimization.onrender.com/" target="_blank" rel="noopener noreferrer">API ↗</a></div>
   </div>
  </article>
 </div>
@@ -619,7 +611,7 @@ footer{padding:25px 0 35px;border-top:1px solid var(--line);font:500 .58rem var(
    <div class="timeline-row"><time>Nov 2025 — Feb 2026</time><div><h3>AI Evaluation Engineer (Contract) · Innodata Inc.</h3><p>Built Python-based evaluation workflows for dataset preparation, repeated testing, benchmarking and analysis of model behaviour. Designed structured criteria and reproducible test cases for consistency, security, redundancy and output quality across AI and agentic workflows.</p></div></div>
    <div class="timeline-row"><time>Jan 2025 — Mar 2025</time><div><h3>Lecturer Intern · Dandeli College</h3><p>Taught Applied Optimization, Probability and Statistical Inference, translating mathematical models into structured problem-solving exercises for undergraduate students.</p></div></div>
    <div class="timeline-row"><time>2022 — 2024</time><div><h3>M.Sc. Applied Mathematics &amp; Computing · Manipal Academy of Higher Education</h3><p>Relevant foundations: Optimization, Statistical Inference, Probability Theory, Machine Learning and Linear Algebra.</p></div></div>
-   <div class="timeline-row"><time>2018 — 2021</time><div><h3>B.Sc. Mathematics, Physics &amp; Computer Science · Mangalore University</h3><p>Undergraduate training across mathematical and computational disciplines.</p></div></div>
+   <div class="timeline-row"><time>2019 — 2022</time><div><h3>B.Sc. Mathematics, Physics &amp; Computer Science · Mangalore University</h3><p>Undergraduate training across mathematical and computational disciplines.</p></div></div>
   </div>
  </div>
 </section>
