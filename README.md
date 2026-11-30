@@ -83,3 +83,11 @@ The token is used only by the GitHub Actions runner and is never sent to the por
 - **Interactive evaluation:** the FreshRetailNet case study switches between validation and evaluation metrics and visualises the MAE comparison with the seasonal lag-7 baseline.
 
 All metrics are labelled with their evaluation context. Simulation outputs, exploratory work and causal estimates are not presented as realised commercial impact.
+
+## Quality, accessibility and discoverability
+
+- The homepage supports keyboard-accessible recruiter/technical view controls and retains a skip-to-content link.
+- Navigation to the technical project index and GitHub activity automatically opens the technical view.
+- A `robots.txt` and `sitemap.xml` cover the homepage, résumé and dedicated showcase pages.
+- The résumé page is print-friendly; use **Print / Save as PDF** in the browser to create a PDF copy.
+- Portfolio workflow history is available at [GitHub Actions](https://github.com/Harshithpatali/harshith-portfolio/actions). Workflow links are provided for inspection; the portfolio does not imply that every project has a passing CI suite.
