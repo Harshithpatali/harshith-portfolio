@@ -332,9 +332,33 @@ footer{padding:25px 0 35px;border-top:1px solid var(--line);font:500 .58rem var(
     <button class="filter" data-filter="ai" aria-pressed="false">Applied AI</button>
     <button class="filter" data-filter="research" aria-pressed="false">Research</button>
    </div>
-   <div class="project-count" id="projectCount" aria-live="polite">15 projects</div>
+   <div class="project-count" id="projectCount" aria-live="polite">17 projects</div>
   </div>
   <div class="project-grid" id="projectGrid">
+<article class="project-card" data-category="data">
+ <div class="project-top"><span class="project-number">01</span><span class="project-category">Retail forecasting / inventory</span></div>
+ <h3>FreshRetailNet Demand Intelligence</h3>
+ <p class="project-description">A retail demand forecasting platform built around 30,490 item-store series. The pipeline combines full-population data preparation, feature engineering, global LightGBM forecasting, quantile prediction and inventory-policy simulation, with a Streamlit dashboard and FastAPI service.</p>
+ <div class="project-evidence">Validation MAE 0.3489 vs 0.4747 seasonal lag-7 baseline; evaluation MAE 0.3868 vs 0.4991. WAPE: 30.958% validation and 32.423% evaluation.</div>
+ <div class="project-facts">
+  <div><span class="project-fact-label">SCOPE</span><p>Forecasts daily demand across all 30,490 item-store series over a 28-day horizon. Includes calibrated prediction intervals and inventory simulation.</p></div>
+  <div><span class="project-fact-label">WHAT IT DEMONSTRATES</span><p>Time-aware forecasting evaluation, large-population feature engineering, forecast uncertainty and the translation of predictions into operational policy experiments.</p></div>
+ </div>
+ <p class="project-limit"><b>Interpretation:</b> inventory-policy results depend on documented simulation assumptions and should not be read as realised retailer savings.</p>
+ <div class="project-bottom"><span class="project-stack">Python · LightGBM · FastAPI · Streamlit · Cloudflare R2 · Supabase</span><div class="project-links"><a href="https://github.com/Harshithpatali/freshretailnet-demand-intelligence" target="_blank" rel="noopener noreferrer">Code ↗</a><a href="https://freshretailnet-demand-intelligence-v1.streamlit.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a></div></div>
+</article>
+<article class="project-card" data-category="data">
+ <div class="project-top"><span class="project-number">02</span><span class="project-category">Causal AI / customer growth</span></div>
+ <h3>Causal AI Customer Growth &amp; Revenue Intelligence</h3>
+ <p class="project-description">An applied customer-growth platform exploring causal modelling and decision support for revenue optimisation. It moves beyond descriptive customer reporting and frames growth questions around the potential effect of interventions.</p>
+ <div class="project-evidence">Focus: causal reasoning, customer analytics and decision-oriented workflows. No unverified revenue-lift or campaign-impact metric is claimed.</div>
+ <div class="project-facts">
+  <div><span class="project-fact-label">SCOPE</span><p>A deployed portfolio project connecting customer-growth questions with causal analysis and a business-facing application.</p></div>
+  <div><span class="project-fact-label">WHAT IT DEMONSTRATES</span><p>Ability to frame customer and marketing questions in terms of intervention effects rather than relying only on propensity or correlation.</p></div>
+ </div>
+ <p class="project-limit"><b>Evaluation note:</b> causal conclusions depend on identification assumptions and suitable validation. No realised commercial impact is claimed.</p>
+ <div class="project-bottom"><span class="project-stack">Python · Causal Modelling · Customer Analytics · Streamlit</span><div class="project-links"><a href="https://github.com/Harshithpatali/causal-ai-customer-growth-intelligence" target="_blank" rel="noopener noreferrer">Code ↗</a><a href="https://causal-ai-customer-growth-intelligence.streamlit.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a></div></div>
+</article>
 
 <article class="project-card" data-category="data">
  <div class="project-top"><span class="project-number">04</span><span class="project-category">Forecasting & optimisation</span></div>
