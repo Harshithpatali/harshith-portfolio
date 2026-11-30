@@ -193,6 +193,39 @@ footer{padding:25px 0 35px;border-top:1px solid var(--line);font:500 .58rem var(
 @media(max-width:920px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.project-grid{grid-template-columns:1fr}.project-card{padding:20px 17px}.feature-detail{font-size:.71rem}}
 
+
+/* Live GitHub profile dashboard */
+.github-section{background:#f0f0e9;border-block:1px solid var(--line)}
+.github-panel{background:var(--surface);border:1px solid var(--line);padding:24px}
+.github-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.github-metric{padding:16px 17px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.github-metric strong{display:block;font:500 1.65rem var(--serif);color:var(--green);letter-spacing:-.03em}
+.github-metric span{font:500 .57rem/1.6 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.github-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:15px 0 0;font:500 .58rem var(--mono);color:var(--faint)}
+.github-heatmap-wrap{margin-top:24px}
+.github-subhead{display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin-bottom:12px}
+.github-subhead h3{font:500 1.25rem var(--serif);margin:0}
+.github-subhead span{font:500 .57rem var(--mono);color:var(--muted)}
+.github-heatmap{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);grid-auto-columns:11px;gap:3px;overflow-x:auto;padding:3px 1px 9px}
+.github-day{width:11px;height:11px;border-radius:2px;background:#e8e9e2}
+.github-day[data-level="1"]{background:#c9d8c6}.github-day[data-level="2"]{background:#9fba9c}
+.github-day[data-level="3"]{background:#6f966f}.github-day[data-level="4"]{background:#315a43}
+.github-legend{display:flex;align-items:center;gap:5px;font:500 .54rem var(--mono);color:var(--muted)}
+.github-legend .github-day{display:inline-block}
+.github-lower{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:27px}
+.github-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.github-list li{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.github-list a{font:500 .7rem var(--mono);color:var(--green);overflow-wrap:anywhere}
+.github-list a:hover{text-decoration:underline;text-underline-offset:3px}
+.github-list small{display:block;font:400 .65rem/1.6 var(--sans);color:var(--muted);margin-top:3px}
+.github-list em{font:500 .57rem var(--mono);color:var(--faint);font-style:normal;white-space:nowrap}
+.github-language{display:grid;grid-template-columns:110px 1fr 30px;gap:9px;align-items:center;margin:10px 0;font:500 .6rem var(--mono);color:var(--muted)}
+.github-language-track{height:6px;background:#e8e9e2;overflow:hidden}
+.github-language-track i{display:block;height:100%;background:var(--green)}
+.github-loading{font-size:.72rem;color:var(--muted)}
+@media(max-width:760px){.github-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.github-lower{grid-template-columns:1fr}}
+@media(max-width:420px){.github-panel{padding:16px}.github-metric{padding:13px 12px}.github-metric strong{font-size:1.4rem}}
+
 </style>
 </head>
 <body>
@@ -201,7 +234,7 @@ footer{padding:25px 0 35px;border-top:1px solid var(--line);font:500 .58rem var(
  <div class="wrap nav">
   <a class="wordmark" href="#top"><b>HD</b> / HARSHITH DEVARAJA</a>
   <nav class="navlinks" id="navlinks" aria-label="Primary navigation">
-   <a href="#featured">SELECTED WORK</a><a href="#projects">PROJECT INDEX</a><a href="#research">RESEARCH</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a>
+   <a href="#featured">SELECTED WORK</a><a href="#projects">PROJECT INDEX</a><a href="#github-activity">GITHUB</a><a href="#research">RESEARCH</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a>
   </nav>
   <div class="nav-actions"><a class="nav-cv" href="resume.html">RÉSUMÉ ↗</a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">MENU</button></div>
  </div>
@@ -244,6 +277,38 @@ footer{padding:25px 0 35px;border-top:1px solid var(--line);font:500 .58rem var(
  <div class="stat"><strong>17</strong><span>Projects in the index</span></div>
  <div class="stat"><strong>1</strong><span>Active research direction</span></div>
 </div>
+
+<section id="github-activity" class="github-section">
+ <div class="wrap">
+  <div class="section-heading">
+   <div><div class="eyebrow">02 / Open-source activity</div><h2>Work in public.</h2></div>
+   <p>A live snapshot from GitHub: repositories, community signals and contribution consistency. The snapshot refreshes automatically each day.</p>
+  </div>
+  <div class="github-panel">
+   <div class="github-metrics" aria-live="polite">
+    <div class="github-metric"><strong id="ghRepos">—</strong><span>Public repositories</span></div>
+    <div class="github-metric"><strong id="ghStars">—</strong><span>Stars earned</span></div>
+    <div class="github-metric"><strong id="ghContributions">—</strong><span>Contributions · 365 days</span></div>
+    <div class="github-metric"><strong id="ghCurrentStreak">—</strong><span>Current streak · days</span></div>
+    <div class="github-metric"><strong id="ghAge">—</strong><span>Years on GitHub</span></div>
+    <div class="github-metric"><strong id="ghLongestStreak">—</strong><span>Longest streak · 365 days</span></div>
+    <div class="github-metric"><strong id="ghForks">—</strong><span>Repository forks</span></div>
+    <div class="github-metric"><strong id="ghFollowers">—</strong><span>Followers</span></div>
+   </div>
+   <div class="github-meta"><span id="ghStatus" role="status">Loading public GitHub activity…</span><a href="https://github.com/Harshithpatali" target="_blank" rel="noopener noreferrer">VIEW GITHUB PROFILE ↗</a></div>
+   <div class="github-heatmap-wrap">
+    <div class="github-subhead"><h3>Contribution activity</h3><span>Last 365 days · all GitHub contribution types</span></div>
+    <div class="github-heatmap" id="ghHeatmap" role="img" aria-label="GitHub contribution heatmap for the last 365 days"></div>
+    <div class="github-legend"><span>Less</span><i class="github-day"></i><i class="github-day" data-level="1"></i><i class="github-day" data-level="2"></i><i class="github-day" data-level="3"></i><i class="github-day" data-level="4"></i><span>More</span></div>
+   </div>
+   <div class="github-lower">
+    <div><div class="github-subhead"><h3>Recently updated repositories</h3><span>PUBLIC</span></div><ul class="github-list" id="ghRecent"><li class="github-loading">Repository activity will appear after the first refresh.</li></ul></div>
+    <div><div class="github-subhead"><h3>Language footprint</h3><span>BY REPOSITORY COUNT</span></div><div id="ghLanguages" class="github-loading">Language summary will appear after the first refresh.</div></div>
+   </div>
+   <p class="github-meta">Contribution totals include commits, pull requests, issues and reviews—not commits alone. Streaks are calculated from the displayed 365-day window.</p>
+  </div>
+ </div>
+</section>
 
 <section id="featured" class="featured">
  <div class="wrap">
@@ -664,6 +729,58 @@ footer{padding:25px 0 35px;border-top:1px solid var(--line);font:500 .58rem var(
  function applyFilter(key){let shown=0;cards.forEach(card=>{const visible=key==='all'||card.dataset.category===key;card.hidden=!visible;if(visible)shown++});count.textContent=shown+' projects';filters.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.filter===key)))}
  filters.forEach(btn=>btn.addEventListener('click',()=>applyFilter(btn.dataset.filter)));
  applyFilter('all');
+
+ // Public GitHub profile snapshot, generated daily by GitHub Actions.
+ (async function loadGithubStats(){
+   const status=document.getElementById('ghStatus');
+   const number=(value)=>Number(value||0).toLocaleString();
+   const put=(id,value)=>{const node=document.getElementById(id);if(node)node.textContent=value};
+   const safeDate=(value)=>value?new Date(value).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'';
+   try{
+     const response=await fetch('./stats.json',{cache:'no-store'});
+     if(!response.ok)throw new Error('Stats snapshot is not published yet');
+     const data=await response.json(),m=data.metrics||{};
+     put('ghRepos',number(m.public_repositories));
+     put('ghStars',number(m.stars));
+     put('ghContributions',number(m.contributions_365d));
+     put('ghCurrentStreak',number(m.current_streak_days));
+     put('ghAge',number(m.account_age_years));
+     put('ghLongestStreak',number(m.longest_streak_days_365d));
+     put('ghForks',number(m.forks));
+     put('ghFollowers',number(data.profile&&data.profile.followers));
+     const heat=document.getElementById('ghHeatmap');
+     heat.replaceChildren();
+     (data.contribution_days||[]).forEach(day=>{
+       const cell=document.createElement('span');
+       cell.className='github-day';cell.dataset.level=String(day.level==='none'?0:Number(String(day.level).replace('level',''))||0);
+       cell.title=day.date+': '+day.count+' contributions';cell.setAttribute('aria-hidden','true');heat.appendChild(cell);
+     });
+     const recent=document.getElementById('ghRecent');recent.replaceChildren();
+     (data.recent_repositories||[]).forEach(repo=>{
+       const li=document.createElement('li'),wrap=document.createElement('div'),a=document.createElement('a'),desc=document.createElement('small'),meta=document.createElement('em');
+       a.href=repo.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=repo.name;
+       desc.textContent=repo.description||repo.language||'Public repository';
+       meta.textContent='★ '+number(repo.stars);
+       wrap.append(a,desc);li.append(wrap,meta);recent.appendChild(li);
+     });
+     if(!recent.children.length){const li=document.createElement('li');li.textContent='No public repositories found.';recent.appendChild(li)}
+     const langs=document.getElementById('ghLanguages');langs.replaceChildren();
+     const languageData=data.languages||[],max=Math.max(1,...languageData.map(x=>x.repositories));
+     languageData.forEach(item=>{
+       const row=document.createElement('div');row.className='github-language';
+       const name=document.createElement('span');name.textContent=item.name;
+       const track=document.createElement('span');track.className='github-language-track';
+       const bar=document.createElement('i');bar.style.width=(item.repositories/max*100)+'%';track.appendChild(bar);
+       const count=document.createElement('span');count.textContent=number(item.repositories);
+       row.append(name,track,count);langs.appendChild(row);
+     });
+     if(!languageData.length)langs.textContent='No language data available.';
+     status.textContent='Updated '+safeDate(data.generated_at)+' · '+(data.profile&&data.profile.login||'GitHub');
+   }catch(error){
+     status.textContent='Live stats will appear after the GitHub Actions refresh is configured.';
+   }
+ })();
+
 })();
 </script>
 <script type="application/ld+json">
