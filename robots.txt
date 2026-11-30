@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://harshithpatali.github.io/harshith-portfolio/sitemap.xml
