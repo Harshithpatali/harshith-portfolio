@@ -226,6 +226,14 @@ footer{padding:25px 0 35px;border-top:1px solid var(--line);font:500 .58rem var(
 @media(max-width:760px){.github-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.github-lower{grid-template-columns:1fr}}
 @media(max-width:420px){.github-panel{padding:16px}.github-metric{padding:13px 12px}.github-metric strong{font-size:1.4rem}}
 
+
+/* Portfolio 2.0: recruiter/technical views and showcase navigation */
+.view-switch{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:17px;font:500 .59rem var(--mono);color:var(--muted)}
+.view-switch span:first-child{letter-spacing:.1em;margin-right:4px}.view-switch button{border:1px solid var(--line);background:transparent;padding:7px 10px;border-radius:3px;color:var(--muted);font:500 .62rem var(--mono);cursor:pointer}.view-switch button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}.view-switch #viewDescription{flex-basis:100%;font-size:.58rem;color:var(--faint)}
+body[data-view="recruiter"] #projects,body[data-view="recruiter"] #research,body[data-view="recruiter"] #approach,body[data-view="recruiter"] #skills,body[data-view="recruiter"] #github-activity{display:none}
+body[data-view="technical"] #github-activity,body[data-view="technical"] #projects,body[data-view="technical"] #research,body[data-view="technical"] #approach,body[data-view="technical"] #skills{display:block}
+.sql-callout{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 24px;margin-top:24px;background:#e4e9e0;border:1px solid #cbd5c9}.sql-callout p{margin:5px 0 0;color:#536055;font-size:.78rem}.sql-callout h3{font:500 1.35rem var(--serif);margin:0}.sql-callout a{white-space:nowrap;font:500 .64rem var(--mono);color:var(--green)}
+@media(max-width:650px){.sql-callout{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -234,7 +242,7 @@ footer{padding:25px 0 35px;border-top:1px solid var(--line);font:500 .58rem var(
  <div class="wrap nav">
   <a class="wordmark" href="#top"><b>HD</b> / HARSHITH DEVARAJA</a>
   <nav class="navlinks" id="navlinks" aria-label="Primary navigation">
-   <a href="#featured">SELECTED WORK</a><a href="#projects">PROJECT INDEX</a><a href="#github-activity">GITHUB</a><a href="#research">RESEARCH</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a>
+   <a href="#featured">SELECTED WORK</a><a href="#projects">PROJECT INDEX</a><a href="sql-showcase.html">SQL LAB</a><a href="#github-activity">GITHUB</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a>
   </nav>
   <div class="nav-actions"><a class="nav-cv" href="resume.html">RÉSUMÉ ↗</a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">MENU</button></div>
  </div>
@@ -246,7 +254,7 @@ footer{padding:25px 0 35px;border-top:1px solid var(--line);font:500 .58rem var(
   <h1>Statistics first. <em>Better decisions follow.</em></h1>
   <p class="hero-intro">I’m Harshith Devaraja, an M.Sc. Applied Mathematics &amp; Computing graduate focused on statistical inference, experimentation and customer analytics. I use Python and SQL to build evidence-led analyses, validate predictive models and connect quantitative findings to business decisions.</p>
   <div class="hero-meta"><span>Karnataka, India</span><span>Open to Data Science, Analytics &amp; Applied AI roles</span></div>
-  <div class="hero-actions"><a class="button primary" href="#featured">Explore selected work <span>↓</span></a><a class="button" href="resume.html">View résumé ↗</a><a class="button" href="mailto:harshikollur302@gmail.com">Get in touch ↗</a></div>
+  <div class="hero-actions"><a class="button primary" href="#featured">Explore selected work <span>↓</span></a><a class="button" href="resume.html">Download résumé ↗</a><a class="button" href="mailto:harshikollur302@gmail.com">Get in touch ↗</a></div><div class="view-switch" role="group" aria-label="Choose portfolio view"><span>EXPLORE AS</span><button type="button" data-view="recruiter" aria-pressed="true">Recruiter</button><button type="button" data-view="technical" aria-pressed="false">Technical</button><span id="viewDescription">Focused overview · selected projects · experience</span></div>
  </div>
  <div class="hero-art" aria-label="A diagram illustrating the portfolio's approach from raw data to decisions">
   <div class="diagram-sheet">
@@ -330,7 +338,7 @@ footer{padding:25px 0 35px;border-top:1px solid var(--line);font:500 .58rem var(
    <p class="feature-detail"><b>Forecast evaluation:</b> validation MAE was 0.3489 versus 0.4747 for the seasonal lag-7 baseline; evaluation MAE was 0.3868 versus 0.4991. WAPE was 30.958% versus 42.115% on validation and 32.423% versus 41.831% on the evaluation period.</p>
    <p class="feature-detail"><b>Decision layer:</b> the project extends beyond point forecasts with calibrated quantile intervals and inventory simulations, making forecast uncertainty visible in replenishment decisions.</p>
    <div class="caveat"><b>Interpretation:</b> inventory outcomes depend on the simulation's stated cost and service assumptions. They are experimental policy comparisons, not guaranteed savings for a retailer.</div>
-   <div class="feature-links"><a href="https://github.com/Harshithpatali/freshretailnet-demand-intelligence" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://freshretailnet-demand-intelligence-v1.streamlit.app/" target="_blank" rel="noopener noreferrer">Live dashboard ↗</a></div>
+   <div class="feature-links"><a href="case-study-freshretailnet.html">Read case study ↗</a><a href="https://github.com/Harshithpatali/freshretailnet-demand-intelligence" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://freshretailnet-demand-intelligence-v1.streamlit.app/" target="_blank" rel="noopener noreferrer">Live dashboard ↗</a></div>
   </div>
   <div class="feature-art">
    <svg viewBox="0 0 480 250" role="img" aria-label="Illustration of retail demand forecasting, prediction intervals and inventory decisions">
@@ -377,7 +385,7 @@ footer{padding:25px 0 35px;border-top:1px solid var(--line);font:500 .58rem var(
    </div>
    <p class="feature-detail"><b>Product scope:</b> seven dashboard pages cover executive KPIs, RFM, retention cohorts, products, sellers, delivery and second-purchase propensity. The analysis also includes Kaplan–Meier time-to-second-purchase and statistical testing.</p>
    <div class="caveat"><b>Holdout finding:</b> the second-purchase model did not beat the lifetime-frequency baseline on the untouched chronological holdout. It is marked research-only; the strongest contribution is the SQL and customer analytics platform.</div>
-   <div class="feature-links"><a href="https://github.com/Harshithpatali/brazilian-ecommerce-data-science" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://olist-ecommerce-ds.streamlit.app/" target="_blank" rel="noopener noreferrer">Live dashboard ↗</a></div>
+   <div class="feature-links"><a href="case-study-olist.html">Read case study ↗</a><a href="sql-showcase.html">SQL examples ↗</a><a href="https://github.com/Harshithpatali/brazilian-ecommerce-data-science" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://olist-ecommerce-ds.streamlit.app/" target="_blank" rel="noopener noreferrer">Live dashboard ↗</a></div>
   </div>
  </article>
 </div>
@@ -623,6 +631,7 @@ footer{padding:25px 0 35px;border-top:1px solid var(--line);font:500 .58rem var(
  </div>
 </section>
 
+<div class="wrap"><div class="sql-callout"><div><h3>SQL analytics, with runnable examples.</h3><p>Explore PostgreSQL queries for revenue, cohorts, repeat purchase, category performance and rolling metrics.</p></div><a href="sql-showcase.html">OPEN SQL SHOWCASE ↗</a></div></div>
 <section id="research" class="research">
  <div class="wrap">
   <div class="section-heading">
@@ -725,6 +734,18 @@ footer{padding:25px 0 35px;border-top:1px solid var(--line);font:500 .58rem var(
  const nav=document.getElementById('navlinks'), toggle=document.getElementById('menuToggle');
  toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'CLOSE':'MENU';toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation')});
  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='MENU'}));
+
+ // Recruiter/technical view switch. Recruiter view is the concise default.
+ const viewButtons=[...document.querySelectorAll('[data-view]')];
+ const viewDescription=document.getElementById('viewDescription');
+ function setPortfolioView(view){
+   document.body.dataset.view=view;
+   viewButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)));
+   if(viewDescription)viewDescription.textContent=view==='recruiter'?'Focused overview · selected projects · experience':'Full technical detail · project index · GitHub activity · methods';
+ }
+ viewButtons.forEach(button=>button.addEventListener('click',()=>setPortfolioView(button.dataset.view)));
+ setPortfolioView('recruiter');
+
  const filters=[...document.querySelectorAll('.filter')], cards=[...document.querySelectorAll('.project-card')], count=document.getElementById('projectCount');
  function applyFilter(key){let shown=0;cards.forEach(card=>{const visible=key==='all'||card.dataset.category===key;card.hidden=!visible;if(visible)shown++});count.textContent=shown+' projects';filters.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.filter===key)))}
  filters.forEach(btn=>btn.addEventListener('click',()=>applyFilter(btn.dataset.filter)));
