@@ -733,7 +733,7 @@ footer{padding:25px 0 35px;border-top:1px solid var(--line);font:500 .58rem var(
  // Public GitHub profile snapshot, generated daily by GitHub Actions.
  (async function loadGithubStats(){
    const status=document.getElementById('ghStatus');
-   const number=(value)=>Number(value||0).toLocaleString();
+   const number=(value)=>value===null||value===undefined?'—':Number(value).toLocaleString();
    const put=(id,value)=>{const node=document.getElementById(id);if(node)node.textContent=value};
    const safeDate=(value)=>value?new Date(value).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'';
    try{
