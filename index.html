@@ -405,7 +405,7 @@ body[data-view="technical"] #github-activity,body[data-view="technical"] #projec
     <button class="filter" data-filter="ai" aria-pressed="false">Applied AI</button>
     <button class="filter" data-filter="research" aria-pressed="false">Research</button>
    </div>
-   <div class="project-count" id="projectCount" aria-live="polite">17 projects</div>
+   <div class="project-count" id="projectCount" aria-live="polite">19 projects</div>
   </div>
   <div class="project-grid" id="projectGrid">
 <article class="project-card" data-category="data">
@@ -487,7 +487,7 @@ body[data-view="technical"] #github-activity,body[data-view="technical"] #projec
 
 <article class="project-card" data-category="ai">
  <div class="project-top"><span class="project-number">08</span><span class="project-category">AI reliability</span></div>
- <h3>LLM Reliability & Evaluation Platform</h3>
+ <h3>LLM Intelligence & Evaluation Platform</h3>
  <p class="project-description">A production-style observability prototype that decouples user-facing LLM inference from asynchronous quality evaluation. FastAPI ingests requests, Celery workers score outputs, Redis stores telemetry, and a statistical layer monitors changes in evaluation-score distributions.</p>
  <div class="project-evidence"><span>The monitoring layer includes two-sample Kolmogorov–Smirnov testing and Wasserstein distance to compare historical and recent score distributions. The README describes the metrics and deployment but does not publish a fixed benchmark or validated drift-detection score.</span></div>
  <div class="project-facts">
@@ -627,6 +627,32 @@ body[data-view="technical"] #github-activity,body[data-view="technical"] #projec
  <p class="project-limit"><b>Limitations:</b> Without a fixed benchmark dataset and a consistent evaluation protocol, the platform’s AutoML functionality should be presented as workflow automation, not evidence that it finds better models than a manual baseline.</p>
  <div class="project-bottom"><span class="project-stack">Python · FastAPI · Streamlit · PostgreSQL · XGBoost · SHAP</span><div class="project-links"><a href="https://github.com/Harshithpatali/ai-analytics-platform" target="_blank" rel="noopener noreferrer">Code ↗</a><a href="https://ai-analytics-platform-kreefks4zqxbykugnzbob6.streamlit.app/" target="_blank" rel="noopener noreferrer">Dashboard ↗</a><a href="https://ai-analytics-platform-rgi6.onrender.com/docs" target="_blank" rel="noopener noreferrer">API docs ↗</a></div></div>
 </article>
+<article class="project-card" data-category="data">
+ <div class="project-top"><span class="project-number">18</span><span class="project-category">Credit risk / predictive modelling</span></div>
+ <h3>Home Credit Risk Intelligence</h3>
+ <p class="project-description">A credit-risk modelling and decision-support workflow built around the Home Credit application and historical behaviour data. The project combines large-scale feature preparation, a LightGBM baseline and applicant-level risk scoring.</p>
+ <div class="project-evidence"><span>Feature engineering covers 456 manifest-defined inputs across application data and historical aggregates. The modelling work includes validation, calibration and decision-threshold review rather than relying on a single accuracy score.</span></div>
+ <div class="project-facts">
+  <div><span class="project-fact-label">SCOPE</span><p>Builds applicant-level features from application and prior-credit records, then evaluates a LightGBM risk model with attention to feature lineage, class imbalance, probability calibration and threshold behaviour.</p></div>
+  <div><span class="project-fact-label">WHAT IT DEMONSTRATES</span><p>Shows practical credit-risk analytics, feature engineering across related tables, model validation and the translation of predicted probabilities into reviewable risk decisions.</p></div>
+ </div>
+ <p class="project-limit"><b>Validation note:</b> The selected development model should be interpreted alongside temporal maturity, feature-availability and calibration checks. A high or low score alone is not a lending decision.</p>
+ <div class="project-bottom"><span class="project-stack">Python · SQL · LightGBM · Pandas · Feature engineering · Model calibration</span><div class="project-links"><a href="https://github.com/Harshithpatali/home-credit-risk-intelligence" target="_blank" rel="noopener noreferrer">Code ↗</a></div></div>
+</article>
+
+<article class="project-card" data-category="data">
+ <div class="project-top"><span class="project-number">19</span><span class="project-category">SQL analytics / business intelligence</span></div>
+ <h3>Olist SQL Analytics Dashboard</h3>
+ <p class="project-description">A business analytics dashboard built on the Brazilian e-commerce dataset, using reusable PostgreSQL analytical views to turn transactional records into customer, product, seller and operational performance insights.</p>
+ <div class="project-evidence"><span>Analytical views cover order facts, customer metrics, RFM segments, cohort retention, monthly KPIs, product and seller performance, geographic performance, and new-versus-returning revenue.</span></div>
+ <div class="project-facts">
+  <div><span class="project-fact-label">SCOPE</span><p>Combines SQL CTEs, window functions, NTILE-based segmentation and cohort logic with an interactive Streamlit dashboard for executive KPIs, retention, product, seller and geographic analysis.</p></div>
+  <div><span class="project-fact-label">WHAT IT DEMONSTRATES</span><p>Shows how to build a reusable SQL analytics layer and communicate commercial performance through interactive visualisations, with a Groq-powered feature for stakeholder explanations.</p></div>
+ </div>
+ <p class="project-limit"><b>Data note:</b> The project uses historical public marketplace data. Its descriptive metrics identify patterns and associations; they do not by themselves establish causal effects.</p>
+ <div class="project-bottom"><span class="project-stack">PostgreSQL · SQL · Streamlit · Plotly · Supabase · Groq</span><div class="project-links"><a href="https://github.com/Harshithpatali/olist-sql-analytics" target="_blank" rel="noopener noreferrer">Code ↗</a></div></div>
+</article>
+
 </div>
  </div>
 </section>
