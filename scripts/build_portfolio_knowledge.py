@@ -265,7 +265,9 @@ def main():
     if not docs:
         raise SystemExit("No portfolio documentation was collected; refusing to create an empty knowledge pack.")
     DATA.mkdir(parents=True, exist_ok=True)
-    json_path = DATA / "portfolio_knowledge.json"
+    chatbot_data = ROOT / "chatbot" / "data"
+    chatbot_data.mkdir(parents=True, exist_ok=True)
+    json_path = chatbot_data / "portfolio_knowledge.json"
     pdf_path = DATA / "portfolio_knowledge.pdf"
     json_path.write_text(json.dumps({
         "generated_at": datetime.now(timezone.utc).isoformat(),
