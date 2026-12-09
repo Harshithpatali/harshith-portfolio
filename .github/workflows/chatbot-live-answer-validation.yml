@@ -88,8 +88,8 @@ jobs:
                       failures.append(case_id + ": answer did not preserve the no-realised-revenue-lift caveat")
                   if case_id == "olist" and not all(term in answer_lower for term in ("16", "57", "baseline")):
                       failures.append(case_id + ": answer omitted SQL scale, point-in-time features or baseline limitation")
-                  if case_id == "junior_data_scientist_fit" and not ("innodata" in answer_lower and "guest" in answer_lower and ("independent" in answer_lower or "self-directed" in answer_lower)):
-                      failures.append(case_id + ": answer omitted documented professional roles or independent project experience")
+                  if case_id == "junior_data_scientist_fit" and not all(term in answer_lower for term in ("innodata", "dandeli", "independent")):
+                      failures.append(case_id + ": answer omitted employer names or concrete independent project experience")
                   if case_id == "llm_evaluation_fit" and not all(term in answer_lower for term in ("innodata", "llm")):
                       failures.append(case_id + ": answer omitted direct LLM evaluation experience")
               except Exception as exc:
