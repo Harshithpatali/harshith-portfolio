@@ -1,0 +1,85 @@
+name: Harshith AI live answer validation
+
+on:
+  workflow_run:
+    workflows: ["Harshith AI tests"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  live-answer-validation:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out tested commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Call deployed assistant and inspect generated answers
+        run: |
+          python - <<'PY'
+          import json, time, urllib.request
+          base = "https://harshith-ai-career-assistant-dckq.onrender.com"
+          def call(url, payload=None):
+              data = None if payload is None else json.dumps(payload).encode()
+              headers = {"Accept": "application/json"}
+              if data is not None: headers["Content-Type"] = "application/json"
+              req = urllib.request.Request(url, data=data, headers=headers)
+              with urllib.request.urlopen(req, timeout=150) as response:
+                  return json.loads(response.read().decode())
+          deadline = time.time() + 360
+          while True:
+              try:
+                  health = call(base + "/health")
+                  if health.get("status") == "ok" and health.get("knowledge_ready"): break
+              except Exception as exc:
+                  print("Waiting for Render service:", repr(exc), flush=True)
+              if time.time() > deadline: raise SystemExit("Render health check timed out")
+              time.sleep(10)
+          assert health.get("model") == "openai/gpt-oss-120b", health
+          print("HEALTH:", json.dumps(health), flush=True)
+          cases = [
+              ("freshretailnet", "Explain FreshRetailNet's measured evaluation performance against the seasonal-naive baseline. Include the metrics and what they mean.", ["freshretail", "demand"]),
+              ("causal_ai", "Explain the Causal AI customer growth project. Which outcomes are proven and which remain exploratory?", ["causal"]),
+              ("olist", "Summarize the Brazilian e-commerce Olist project, its SQL analytics work and the second-purchase model limitation.", ["olist", "brazil"]),
+              ("junior_data_scientist_fit", "Assess Harshith's fit for a junior data scientist role requiring Python, SQL, statistics, machine learning and deployed projects. Separate evidence-backed strengths from gaps.", ["resume", "experience", "skill", "project"]),
+              ("llm_evaluation_fit", "Assess Harshith's fit for an LLM evaluation analyst role requiring rubric-based response evaluation, factuality and reasoning checks, error analysis and documentation. Use actual experience and projects.", ["resume", "experience", "innodata", "evaluation"]),
+          ]
+          results, failures = [], []
+          for case_id, question, expected in cases:
+              try:
+                  result = call(base + "/api/chat", {"message": question, "history": []})
+                  answer = (result.get("answer") or "").strip()
+                  sources = result.get("sources") or []
+                  source_text = " ".join(str(s.get("title", "")) + " " + str(s.get("url", "")) for s in sources).lower()
+                  matched = [term for term in expected if term in source_text]
+                  row = {"id": case_id, "model": result.get("model"), "answer": answer, "sources": sources, "matched_source_terms": matched}
+                  results.append(row)
+                  print("\n===== " + case_id + " =====", flush=True)
+                  print(json.dumps(row, ensure_ascii=False, indent=2), flush=True)
+                  if len(answer) < 80: failures.append(case_id + ": answer empty/too short")
+                  if not sources: failures.append(case_id + ": no sources returned")
+                  if not matched: failures.append(case_id + ": expected source not found")
+                  if result.get("model") != "openai/gpt-oss-120b": failures.append(case_id + ": unexpected model")
+              except Exception as exc:
+                  failures.append(case_id + ": " + repr(exc))
+          with open("live-answer-results.json", "w", encoding="utf-8") as f:
+              json.dump({"health": health, "results": results, "failures": failures}, f, ensure_ascii=False, indent=2)
+          if failures: raise SystemExit("LIVE ANSWER VALIDATION FAILED: " + "; ".join(failures))
+          print("\nLIVE ANSWER VALIDATION PASSED: all 5 answers generated with relevant sources.", flush=True)
+      - name: Upload generated-answer report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harshith-ai-live-answer-report
+          path: live-answer-results.json
+          if-no-files-found: ignore
+          retention-days: 14
