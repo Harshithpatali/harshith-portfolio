@@ -22,7 +22,7 @@ jobs:
       - name: Check out tested commit
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ github.sha }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -36,9 +36,15 @@ jobs:
               data = None if payload is None else json.dumps(payload).encode()
               headers = {"Accept": "application/json"}
               if data is not None: headers["Content-Type"] = "application/json"
-              req = urllib.request.Request(url, data=data, headers=headers)
-              with urllib.request.urlopen(req, timeout=150) as response:
-                  return json.loads(response.read().decode())
+              for attempt in range(3):
+                  req = urllib.request.Request(url, data=data, headers=headers)
+                  try:
+                      with urllib.request.urlopen(req, timeout=150) as response:
+                          return json.loads(response.read().decode())
+                  except Exception:
+                      if attempt == 2:
+                          raise
+                      time.sleep(2 * (attempt + 1))
           deadline = time.time() + 360
           while True:
               try:
@@ -50,6 +56,8 @@ jobs:
               time.sleep(10)
           assert health.get("model") == "openai/gpt-oss-120b", health
           print("HEALTH:", json.dumps(health), flush=True)
+          # Allow Render's auto-deploy for this commit to finish before live calls.
+          time.sleep(75)
           cases = [
               ("freshretailnet", "Explain FreshRetailNet's measured evaluation performance against the seasonal-naive baseline. Include the metrics and what they mean.", ["freshretail", "demand"]),
               ("causal_ai", "Explain the Causal AI customer growth project. Which outcomes are proven and which remain exploratory?", ["causal"]),
@@ -90,6 +98,7 @@ jobs:
               json.dump({"health": health, "results": results, "failures": failures}, f, ensure_ascii=False, indent=2)
           if failures: raise SystemExit("LIVE ANSWER VALIDATION FAILED: " + "; ".join(failures))
           print("\nLIVE ANSWER VALIDATION PASSED: all 5 answers generated with relevant sources.", flush=True)
+          PY
       - name: Upload generated-answer report
         if: always()
         uses: actions/upload-artifact@v4
