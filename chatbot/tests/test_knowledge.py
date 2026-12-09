@@ -55,3 +55,23 @@ def test_recruiter_role_fit_search_keeps_cross_domain_evidence():
     ])
     results = kb.search(query, limit=5)
     assert {item["category"] for item in results} == {"experience", "skills", "project"}
+
+
+def test_role_fit_always_includes_cv_sections_when_projects_dominate_scores():
+    docs = [
+        Document("Professional Experience: AI Evaluation Analyst at Innodata Inc. from Nov 2025 to Feb 2026. Independent Data Science Projects from Mar 2026 to Present.", "Résumé · Professional Experience", "https://example.com/experience", "cv", "experience"),
+        Document("Python, SQL, statistics, hypothesis testing, machine learning, LightGBM and FastAPI.", "Résumé · Technical Skills", "https://example.com/skills", "cv", "skills"),
+        Document("M.Sc. Applied Mathematics & Computing, Manipal Academy of Higher Education.", "Résumé · Education", "https://example.com/education", "cv", "education"),
+    ]
+    docs.extend(
+        Document("Python SQL machine learning deployed data science project with dashboard and model evaluation.", f"Project {i}", f"https://example.com/project-{i}", "github", "project")
+        for i in range(12)
+    )
+    kb = KnowledgeBase(docs)
+    results = kb.search(
+        "Assess Harshith's fit for a junior data scientist role requiring Python SQL statistics machine learning and deployed projects.",
+        limit=6,
+    )
+    categories = {item["category"] for item in results}
+    assert {"experience", "skills", "education"}.issubset(categories)
+    assert any("Innodata" in item["text"] for item in results)
