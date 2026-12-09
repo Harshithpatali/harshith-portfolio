@@ -259,7 +259,7 @@ class KnowledgeBase:
             })
 
         role_fit = bool(re.search(
-            r"\\b(fit|match|suitable|qualified|candidate|recruiter|hiring|job|role|position|requirements)\\b",
+            r"\b(fit|match|suitable|qualified|candidate|recruiter|hiring|job|role|position|requirements)\b",
             query,
             re.I,
         ))
