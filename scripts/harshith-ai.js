@@ -1,5 +1,5 @@
 (() => {
-  const API_BASE = (window.HARSHITH_AI_API_URL || "https://harshith-ai-career-assistant.onrender.com").replace(/\/$/, "");
+  const API_BASE = (window.HARSHITH_AI_API_URL || "https://harshith-ai-career-assistant-dckq.onrender.com").replace(/\/$/, "");
   const history = [];
   const root = document.createElement("div");
   root.innerHTML = `
@@ -45,24 +45,10 @@
   launcher.addEventListener("click", () => openPanel(panel.dataset.open !== "true"));
   close.addEventListener("click", () => openPanel(false));
 
-  function appendMessage(text, role, sources = []) {
+  function appendMessage(text, role) {
     const item = document.createElement("div");
     item.className = "hai-message " + role;
     item.textContent = text;
-    if (sources.length) {
-      const links = document.createElement("div");
-      links.className = "hai-sources";
-      sources.forEach(source => {
-        const a = document.createElement("a");
-        a.className = "hai-source";
-        a.href = source.url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = source.title;
-        links.appendChild(a);
-      });
-      item.appendChild(links);
-    }
     messages.appendChild(item);
     messages.scrollTop = messages.scrollHeight;
     return item;
