@@ -139,17 +139,33 @@ class KnowledgeBase:
         return cls(docs)
 
     def search(self, query: str, limit: int = 5) -> list[dict]:
-        if not self.index or not self.documents:
+        if not self.index or not self.documents or limit <= 0:
             return []
         tokens = tokenize(query)
         if not tokens:
             return []
+
         scores = self.index.get_scores(tokens)
         ranked = sorted(range(len(scores)), key=lambda i: float(scores[i]), reverse=True)
+
+        # BM25 can assign exactly zero IDF to terms found in half of a tiny corpus.
+        # In that sparse-corpus case, rank by query-token overlap instead of returning no evidence.
+        if not any(float(scores[i]) > 0 for i in ranked):
+            query_terms = set(tokens)
+            ranked = sorted(
+                range(len(self.documents)),
+                key=lambda i: len(query_terms.intersection(tokenize(self.documents[i][1]))),
+                reverse=True,
+            )
+            score_for = lambda i: float(len(query_terms.intersection(tokenize(self.documents[i][1]))))
+        else:
+            score_for = lambda i: float(scores[i])
+
         results = []
         seen = set()
         for idx in ranked:
-            if float(scores[idx]) <= 0:
+            score = score_for(idx)
+            if score <= 0:
                 break
             document, chunk = self.documents[idx]
             identity = (document.source, chunk[:100])
@@ -161,7 +177,7 @@ class KnowledgeBase:
                 "source": document.source,
                 "url": document.url,
                 "kind": document.kind,
-                "score": round(float(scores[idx]), 4),
+                "score": round(score, 4),
             })
             if len(results) >= limit:
                 break
