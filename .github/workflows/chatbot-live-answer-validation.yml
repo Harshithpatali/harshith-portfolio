@@ -95,8 +95,11 @@ jobs:
                           failures.append(case_id + ": answer omitted a documented role or a named portfolio project")
                       if "production-ready" in answer_lower or "production-grade" in answer_lower:
                           failures.append(case_id + ": overstated project production readiness")
-                  if case_id == "llm_evaluation_fit" and not all(term in answer_lower for term in ("innodata", "llm")):
-                      failures.append(case_id + ": answer omitted direct LLM evaluation experience")
+                  if case_id == "llm_evaluation_fit":
+                      if not all(term in answer_lower for term in ("innodata", "llm")):
+                          failures.append(case_id + ": answer omitted direct LLM evaluation experience")
+                      if "ad-hoc documentation" in answer_lower or "limited exposure to formalized error-analysis" in answer_lower:
+                          failures.append(case_id + ": answer understated documented structured evaluation work")
               except Exception as exc:
                   failures.append(case_id + ": " + repr(exc))
           with open("live-answer-results.json", "w", encoding="utf-8") as f:
