@@ -47,5 +47,7 @@ jobs:
             echo "Knowledge pack is already up to date."
           else
             git commit -m "Build portfolio knowledge pack"
-            git push
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
           fi
