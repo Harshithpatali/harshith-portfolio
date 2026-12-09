@@ -91,3 +91,16 @@ All metrics are labelled with their evaluation context. Simulation outputs, expl
 - A `robots.txt` and `sitemap.xml` cover the homepage, résumé and dedicated showcase pages.
 - The résumé page is print-friendly; use **Print / Save as PDF** in the browser to create a PDF copy.
 - Portfolio workflow history is available at [GitHub Actions](https://github.com/Harshithpatali/harshith-portfolio/actions). Workflow links are provided for inspection; the portfolio does not imply that every project has a passing CI suite.
+
+
+## Harshith AI — Personal Career Assistant
+
+The portfolio includes a visitor-facing AI assistant powered by Groq `openai/gpt-oss-120b`. Its FastAPI backend retrieves evidence from the published résumé, portfolio case studies and selected public GitHub READMEs before generating an answer. It discloses that it is an AI assistant and is instructed not to invent qualifications, dates or project metrics.
+
+- **Backend source:** [`chatbot/`](chatbot/)
+- **Setup and deployment guide:** [`chatbot/README.md`](chatbot/README.md)
+- **Render Blueprint:** [`render.yaml`](render.yaml)
+- **Secret:** set `GROQ_API_KEY` in the Render service environment; never commit it.
+- **Model:** `openai/gpt-oss-120b`
+
+The résumé PDF is currently stored at the repository root as `resume.pdf`; the ingestion code reads it there and also uses `resume.html` as a text fallback. The `data/` directory is not treated as a source of CV content.
