@@ -13,7 +13,7 @@ from rank_bm25 import BM25Okapi
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[2]
-KNOWLEDGE_JSON = ROOT / "data" / "portfolio_knowledge.json"
+KNOWLEDGE_JSON = ROOT / "chatbot" / "data" / "portfolio_knowledge.json"
 GITHUB_READMES = [
     "freshretailnet-demand-intelligence",
     "causal-ai-customer-growth-intelligence",
