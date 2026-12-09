@@ -1,0 +1,65 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=0.42in,bottom=0.42in,left=0.52in,right=0.52in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,xcolor,hyperref,enumitem,titlesec,microtype}
+\definecolor{accentblue}{RGB}{24,63,99}
+\definecolor{muted}{RGB}{92,102,112}
+\hypersetup{colorlinks=true,urlcolor=accentblue,pdfauthor={Harshith Devaraja},pdftitle={Harshith Devaraja - Data Scientist CV}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=10pt,itemsep=0.7pt,topsep=1pt,parsep=0pt}
+\titleformat{\section}{\small\bfseries\color{accentblue}}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+\newcommand{\role}[2]{\textbf{#1}\hfill{\footnotesize\color{muted}#2}\par}
+\newcommand{\project}[2]{\textbf{#1}\hfill{\footnotesize\itshape\color{muted}#2}\par}
+\newcommand{\links}[1]{{\footnotesize #1}\par}
+\newcommand{\bulletline}[1]{\par\noindent\hspace{7pt}\textbullet\hspace{3pt}#1\par}
+\begin{document}\normalsize
+\begin{center}
+{\Large\bfseries\color{accentblue}Harshith Devaraja}\\[1pt]
+{\footnotesize DATA SCIENCE \textbar{} APPLIED STATISTICS \textbar{} EXPERIMENTATION}\\[2pt]
+{\footnotesize Karnataka, India \quad\textbullet\quad +91 7483612917 \quad\textbullet\quad \href{mailto:harshikollur302@gmail.com}{harshikollur302@gmail.com}}\\
+{\footnotesize \href{https://www.linkedin.com/in/harshith-devaraja-087ba0228/}{LinkedIn} \quad\textbullet\quad \href{https://github.com/Harshithpatali}{GitHub} \quad\textbullet\quad \href{https://harshithpatali.github.io/harshith-portfolio/}{Portfolio}}
+\end{center}
+
+\section*{Professional Summary}
+M.Sc. Applied Mathematics \& Computing graduate with experience in AI response evaluation and undergraduate mathematics teaching. Applies Python, SQL, statistical inference and machine learning to portfolio projects in retail demand forecasting, e-commerce customer analytics and randomized experimentation. Emphasises robust validation, benchmark comparison and translating model results into practical business insights.
+
+\section*{Education}
+\role{Manipal Academy of Higher Education -- M.Sc. Applied Mathematics \& Computing}{2022 -- 2024}
+\role{Mangalore University -- B.Sc. Mathematics, Physics \& Computer Science}{2018 -- 2021}
+
+\section*{Technical Skills}
+\textbf{Programming \& data analysis:} Python, SQL, PostgreSQL, Pandas, NumPy, SciPy, Statsmodels, data cleaning, EDA, feature engineering\\
+\textbf{Statistics \& experimentation:} Probability, hypothesis testing, confidence intervals, A/B testing, experimental design, regression, survival analysis, causal inference\\
+\textbf{Machine learning:} scikit-learn, XGBoost, LightGBM, classification, regression, clustering, anomaly detection, time-series forecasting\\
+\textbf{Visualisation \& deployment:} Matplotlib, Plotly, Tableau, Power BI, Streamlit, FastAPI, Git/GitHub, Docker, GitHub Actions, Cloudflare R2
+
+\section*{Experience}
+\role{Innodata -- LLM Analyst}{Nov 2025 -- Feb 2026}
+\bulletline{Evaluated AI-generated responses against task instructions and quality guidelines, assessing relevance, correctness, completeness and consistency.}
+\bulletline{Documented structured feedback, identified recurring response errors and applied shared evaluation criteria across varied prompts, developing experience relevant to model evaluation, error analysis and quality assurance.}
+\role{Guest Lecturer -- Dandeli College}{2025 \textperiodcentered{} 3 months}
+\bulletline{Taught Commercial Arithmetic and Linear Optimization to undergraduates, explaining quantitative methods through worked examples and guiding students from word problems to mathematical solutions.}
+
+\section*{Selected Data Science Projects}
+\project{FreshRetailNet Demand Intelligence}{Python \textbar{} LightGBM \textbar{} FastAPI \textbar{} Streamlit}
+\links{\href{https://github.com/Harshithpatali/freshretailnet-demand-intelligence}{GitHub} \textbullet{} \href{https://freshretailnet-demand-intelligence-v1.streamlit.app/}{Live demo}}
+\bulletline{Built a reproducible retail-sales forecasting workflow on FreshRetailNet-50K, spanning data ingestion, full-dataset profiling, chronological feature engineering, model evaluation and dashboard delivery.}
+\bulletline{On a 350,000-row evaluation partition, LightGBM achieved \textbf{32.42\% WAPE} versus \textbf{41.83\%} for a seasonal-naive lag-7 benchmark (MAE: 0.38682 vs. 0.49907). Added quantile forecasts and inventory-policy simulations to examine replenishment risk; simulated costs are estimates, not realized savings.}
+
+\project{Brazilian E-Commerce -- Customer \& Marketplace Analytics}{Python \textbar{} SQL \textbar{} PostgreSQL}
+\links{\href{https://github.com/Harshithpatali/brazilian-ecommerce-data-science}{GitHub} \textbullet{} \href{https://olist-ecommerce-ds.streamlit.app/}{Live dashboard}}
+\bulletline{Developed a SQL-led analytics workflow with 16 processing stages and 20+ analytical tables/views; analysed marketplace KPIs, RFM segments, cohort retention and time to second purchase.}
+\bulletline{Engineered 57 point-in-time features for 90-day repeat-purchase analysis. Holdout PR-AUC (0.01048) was below the lifetime-frequency baseline (0.01665), highlighting the value of cohort and retention analysis beyond predictive performance.}
+
+\project{Causal AI -- Customer Growth \& Revenue Optimization}{Python \textbar{} Statistical Inference \textbar{} Uplift}
+\links{\href{https://github.com/Harshithpatali/causal-ai-customer-growth-intelligence}{GitHub} \textbullet{} \href{https://causal-ai-customer-growth-intelligence.streamlit.app/}{Live demo}}
+\bulletline{Analysed the randomized Hillstrom email experiment using statistical tests, confidence intervals and cross-fitted AIPW; compared T-, S- and X-learners with simple targeting strategies.}
+\bulletline{On the seed-42 holdout, the S-learner policy value was \$1.1108/customer versus \$1.1883 for emailing everyone (difference: --\$0.0775; 95\% CI: --\$0.4115 to +\$0.2531). The interval did not establish policy superiority.}
+
+\section*{Certifications}
+Machine Learning Specialization (DeepLearning.AI) \textbullet{} IBM Machine Learning Professional Certificate \textbullet{} IBM Data Science Professional Certificate
+\end{document}
