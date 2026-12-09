@@ -57,7 +57,7 @@ jobs:
           assert health.get("model") == "openai/gpt-oss-120b", health
           print("HEALTH:", json.dumps(health), flush=True)
           # Allow Render's auto-deploy for this commit to finish before live calls.
-          time.sleep(15)
+          time.sleep(90)
           cases = [
               ("freshretailnet", "Explain FreshRetailNet's measured evaluation performance against the seasonal-naive baseline. Include the metrics and what they mean.", ["freshretail", "demand"]),
               ("causal_ai", "Explain the Causal AI customer growth project. Which outcomes are proven and which remain exploratory?", ["causal"]),
