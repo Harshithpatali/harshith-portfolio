@@ -115,13 +115,24 @@ def chat(payload: ChatRequest, request: Request):
     messages.append({"role": "user", "content": payload.message})
 
     try:
-        client = Groq(api_key=api_key)
-        completion = client.chat.completions.create(
-            model=MODEL,
-            messages=messages,
-            temperature=0.2,
-            max_completion_tokens=900,
-        )
+        completion = None
+        last_error = None
+        for attempt in range(3):
+            try:
+                client = Groq(api_key=api_key)
+                completion = client.chat.completions.create(
+                    model=MODEL,
+                    messages=messages,
+                    temperature=0.2,
+                    max_completion_tokens=1200,
+                )
+                break
+            except Exception as exc:
+                last_error = exc
+                if attempt < 2:
+                    time.sleep(1.5 * (attempt + 1))
+        if completion is None:
+            raise last_error or RuntimeError("The AI provider did not return a completion.")
         answer = completion.choices[0].message.content or "I couldn't produce an answer from the available evidence."
     except Exception:
         raise HTTPException(status_code=502, detail="The AI service is temporarily unavailable. Please try again shortly.")
