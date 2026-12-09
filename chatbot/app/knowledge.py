@@ -188,8 +188,8 @@ class KnowledgeBase:
 
         category = query_category(query)
         candidates = [
-            i for i, (document, _) in enumerate(self.documents)
-            if category is None or document.category == category
+            i for i, (document, chunk) in enumerate(self.documents)
+            if category is None or chunk_matches_category(document, chunk, category)
         ]
         if not candidates:
             return []
