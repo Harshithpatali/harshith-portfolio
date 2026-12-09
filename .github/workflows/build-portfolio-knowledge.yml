@@ -48,6 +48,13 @@ jobs:
           else
             git commit -m "Build portfolio knowledge pack"
             git fetch origin main
-            git rebase origin/main
+            if ! git rebase origin/main; then
+              # The generated PDF is binary and can conflict if main advanced
+              # while this workflow was building. Keep this run's generated
+              # knowledge outputs and continue the rebase.
+              git checkout --theirs data/portfolio_knowledge.pdf chatbot/data/portfolio_knowledge.json
+              git add data/portfolio_knowledge.pdf chatbot/data/portfolio_knowledge.json
+              GIT_EDITOR=true git rebase --continue
+            fi
             git push origin HEAD:main
           fi
