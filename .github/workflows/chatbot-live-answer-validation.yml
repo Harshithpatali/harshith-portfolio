@@ -1,6 +1,9 @@
 name: Harshith AI live answer validation
 
 on:
+  push:
+    paths:
+      - ".github/workflows/chatbot-live-answer-validation.yml"
   workflow_run:
     workflows: ["Harshith AI tests"]
     types: [completed]
