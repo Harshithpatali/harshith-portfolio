@@ -73,6 +73,17 @@ jobs:
                   if not sources: failures.append(case_id + ": no sources returned")
                   if not matched: failures.append(case_id + ": expected source not found")
                   if result.get("model") != "openai/gpt-oss-120b": failures.append(case_id + ": unexpected model")
+                  answer_lower = answer.lower()
+                  if case_id == "freshretailnet" and not all(term in answer_lower for term in ("0.3489", "0.3868")):
+                      failures.append(case_id + ": answer omitted key evaluation MAE values")
+                  if case_id == "causal_ai" and not ("exploratory" in answer_lower and ("no realised revenue lift" in answer_lower or "no realised" in answer_lower)):
+                      failures.append(case_id + ": answer did not preserve the no-realised-revenue-lift caveat")
+                  if case_id == "olist" and not all(term in answer_lower for term in ("16", "57", "baseline")):
+                      failures.append(case_id + ": answer omitted SQL scale, point-in-time features or baseline limitation")
+                  if case_id == "junior_data_scientist_fit" and not all(term in answer_lower for term in ("innodata", "guest lecturer", "independent data")):
+                      failures.append(case_id + ": answer omitted one or more documented professional/project distinctions")
+                  if case_id == "llm_evaluation_fit" and not all(term in answer_lower for term in ("innodata", "llm")):
+                      failures.append(case_id + ": answer omitted direct LLM evaluation experience")
               except Exception as exc:
                   failures.append(case_id + ": " + repr(exc))
           with open("live-answer-results.json", "w", encoding="utf-8") as f:
