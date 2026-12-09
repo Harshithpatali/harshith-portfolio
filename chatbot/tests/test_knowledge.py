@@ -1,4 +1,4 @@
-from app.knowledge import Document, KnowledgeBase, chunk_text, html_to_text, tokenize
+from app.knowledge import Document, KnowledgeBase, chunk_text, html_to_text, query_category, tokenize
 
 def test_chunk_text_overlaps_and_preserves_content():
     text = " ".join(f"word{i}" for i in range(1200))
@@ -39,3 +39,19 @@ def test_tokenizer_keeps_technical_terms():
     assert "fastapi" in terms
     assert "pyspark" in terms
     assert "postgresql" in terms
+
+
+def test_recruiter_role_fit_search_keeps_cross_domain_evidence():
+    query = (
+        "Assess Harshith's fit for a junior data scientist role requiring "
+        "Python SQL statistics machine learning and deployed projects."
+    )
+    assert query_category(query) is None
+
+    kb = KnowledgeBase([
+        Document("Harshith worked as an AI Evaluation Analyst at Innodata, reviewing model quality.", "Experience", "https://example.com/experience", "cv", "experience"),
+        Document("Harshith's skills include Python, SQL, statistics and machine learning.", "Skills", "https://example.com/skills", "cv", "skills"),
+        Document("Harshith deployed a retail demand forecasting project using LightGBM.", "Retail project", "https://example.com/project", "github", "project"),
+    ])
+    results = kb.search(query, limit=5)
+    assert {item["category"] for item in results} == {"experience", "skills", "project"}
