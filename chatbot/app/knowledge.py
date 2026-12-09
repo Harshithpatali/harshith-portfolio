@@ -151,6 +151,10 @@ def github_documents() -> list[Document]:
 
 def query_category(query: str) -> str | None:
     q = query.lower()
+    # Recruiter/job-fit questions are inherently cross-domain: retain CV,
+    # skills, experience and project evidence instead of filtering to one intent.
+    if re.search(r"\\b(fit|match|suitable|qualified|candidate|recruiter|hiring|job|role|position|requirements)\\b", q):
+        return None
     if re.search(r"\b(experience|employment|work history|career history|previous roles|job history)\b", q):
         return "experience"
     if re.search(r"\b(education|degree|university|college|academic background)\b", q):
