@@ -1,0 +1,51 @@
+name: Build portfolio knowledge pack
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "resume.html"
+      - "index.html"
+      - "case-study-*.html"
+      - "sql-showcase.html"
+      - "scripts/build_portfolio_knowledge.py"
+      - ".github/workflows/build-portfolio-knowledge.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-knowledge-pack
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ github.token }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install PDF builder
+        run: python -m pip install --upgrade reportlab
+      - name: Build PDF and retrieval corpus
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/build_portfolio_knowledge.py
+      - name: Commit generated knowledge files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/portfolio_knowledge.pdf data/portfolio_knowledge.json
+          if git diff --cached --quiet; then
+            echo "Knowledge pack is already up to date."
+          else
+            git commit -m "Build portfolio knowledge pack"
+            git push
+          fi
