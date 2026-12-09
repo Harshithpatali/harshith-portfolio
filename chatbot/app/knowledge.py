@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import html
+import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -12,6 +13,7 @@ from rank_bm25 import BM25Okapi
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[2]
+KNOWLEDGE_JSON = ROOT / "data" / "portfolio_knowledge.json"
 GITHUB_READMES = [
     "freshretailnet-demand-intelligence",
     "causal-ai-customer-growth-intelligence",
@@ -30,6 +32,7 @@ class Document:
     source: str
     url: str
     kind: str
+    category: str = "general"
 
 def clean_text(value: str) -> str:
     value = html.unescape(value)
@@ -42,7 +45,7 @@ def html_to_text(raw: str) -> str:
         node.decompose()
     return clean_text(soup.get_text(" ", strip=True))
 
-def chunk_text(text: str, size: int = 850, overlap: int = 120) -> list[str]:
+def chunk_text(text: str, size: int = 180, overlap: int = 30) -> list[str]:
     words = text.split()
     if not words:
         return []
@@ -97,9 +100,30 @@ def local_documents() -> list[Document]:
                     kind="cv",
                 ))
         except Exception:
-            # The accessible resume.html remains a text-based fallback.
             pass
     return docs
+
+def generated_documents() -> list[Document]:
+    if not KNOWLEDGE_JSON.is_file():
+        return []
+    try:
+        payload = json.loads(KNOWLEDGE_JSON.read_text(encoding="utf-8"))
+        docs = []
+        for item in payload.get("documents", []):
+            text = clean_text(str(item.get("text", "")))
+            source = str(item.get("source", "Portfolio knowledge pack"))
+            url = str(item.get("url", ""))
+            if text and url:
+                docs.append(Document(
+                    text=text,
+                    source=source,
+                    url=url,
+                    kind=str(item.get("kind", "portfolio")),
+                    category=str(item.get("category", "general")),
+                ))
+        return docs
+    except (OSError, UnicodeError, json.JSONDecodeError, TypeError):
+        return []
 
 def github_documents() -> list[Document]:
     docs: list[Document] = []
@@ -119,10 +143,25 @@ def github_documents() -> list[Document]:
                         source=f"GitHub · {repository}",
                         url=f"https://github.com/Harshithpatali/{repository}",
                         kind="github",
+                        category="project",
                     ))
             except httpx.HTTPError:
                 continue
     return docs
+
+def query_category(query: str) -> str | None:
+    q = query.lower()
+    if re.search(r"\b(experience|employment|work history|career history|previous roles|job history)\b", q):
+        return "experience"
+    if re.search(r"\b(education|degree|university|college|academic background)\b", q):
+        return "education"
+    if re.search(r"\b(certification|certifications|certificate)\b", q):
+        return "certifications"
+    if re.search(r"\b(skills|skillset|technical stack|toolkit|technologies)\b", q):
+        return "skills"
+    if re.search(r"\b(project|projects|case stud|portfolio project)\b", q):
+        return "project"
+    return None
 
 class KnowledgeBase:
     def __init__(self, documents: Iterable[Document]):
@@ -134,8 +173,10 @@ class KnowledgeBase:
 
     @classmethod
     def build(cls) -> "KnowledgeBase":
-        docs = local_documents()
-        docs.extend(github_documents())
+        docs = generated_documents()
+        if not docs:
+            docs = local_documents()
+            docs.extend(github_documents())
         return cls(docs)
 
     def search(self, query: str, limit: int = 5) -> list[dict]:
@@ -145,22 +186,24 @@ class KnowledgeBase:
         if not tokens:
             return []
 
-        scores = self.index.get_scores(tokens)
-        ranked = sorted(range(len(scores)), key=lambda i: float(scores[i]), reverse=True)
+        category = query_category(query)
+        candidates = [
+            i for i, (document, _) in enumerate(self.documents)
+            if category is None or document.category == category
+        ]
+        if not candidates:
+            return []
 
-        # BM25 can assign exactly zero IDF to terms found in half of a tiny corpus.
-        # In that sparse-corpus case, rank by query-token overlap instead of returning no evidence.
-        if not any(float(scores[i]) > 0 for i in ranked):
-            query_terms = set(tokens)
-            ranked = sorted(
-                range(len(self.documents)),
-                key=lambda i: len(query_terms.intersection(tokenize(self.documents[i][1]))),
-                reverse=True,
-            )
-            score_for = lambda i: float(len(query_terms.intersection(tokenize(self.documents[i][1]))))
-        else:
-            score_for = lambda i: float(scores[i])
+        all_scores = self.index.get_scores(tokens)
+        positive = any(float(all_scores[i]) > 0 for i in candidates)
+        query_terms = set(tokens)
 
+        def score_for(i: int) -> float:
+            if positive:
+                return float(all_scores[i])
+            return float(len(query_terms.intersection(tokenize(self.documents[i][1]))))
+
+        ranked = sorted(candidates, key=score_for, reverse=True)
         results = []
         seen = set()
         for idx in ranked:
@@ -177,6 +220,7 @@ class KnowledgeBase:
                 "source": document.source,
                 "url": document.url,
                 "kind": document.kind,
+                "category": document.category,
                 "score": round(score, 4),
             })
             if len(results) >= limit:
