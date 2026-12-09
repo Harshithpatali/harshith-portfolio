@@ -5,6 +5,7 @@ on:
     paths:
       - "chatbot/**"
       - ".github/workflows/chatbot-tests.yml"
+      - ".github/workflows/chatbot-live-answer-validation.yml"
   pull_request:
     paths:
       - "chatbot/**"
