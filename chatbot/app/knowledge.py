@@ -237,14 +237,17 @@ class KnowledgeBase:
         ranked = sorted(candidates, key=score_for, reverse=True)
         results = []
         seen = set()
-        for idx in ranked:
+
+        def add_result(idx: int, *, allow_zero: bool = False) -> None:
+            if len(results) >= limit:
+                return
             score = score_for(idx)
-            if score <= 0:
-                break
+            if score <= 0 and not allow_zero:
+                return
             document, chunk = self.documents[idx]
             identity = (document.source, chunk[:100])
             if identity in seen:
-                continue
+                return
             seen.add(identity)
             results.append({
                 "text": chunk,
@@ -254,6 +257,27 @@ class KnowledgeBase:
                 "category": document.category,
                 "score": round(score, 4),
             })
+
+        role_fit = bool(re.search(
+            r"\\b(fit|match|suitable|qualified|candidate|recruiter|hiring|job|role|position|requirements)\\b",
+            query,
+            re.I,
+        ))
+        if role_fit:
+            # A recruiter assessment must not be dominated by project README
+            # chunks. Reserve evidence from the CV's experience, skills and
+            # education sections before filling the remaining slots by score.
+            for required_category in ("experience", "skills", "education"):
+                section = [
+                    idx for idx, (document, _) in enumerate(self.documents)
+                    if document.kind == "cv" and document.category == required_category
+                ]
+                section.sort(key=score_for, reverse=True)
+                if section:
+                    add_result(section[0], allow_zero=True)
+
+        for idx in ranked:
+            add_result(idx)
             if len(results) >= limit:
                 break
         return results
