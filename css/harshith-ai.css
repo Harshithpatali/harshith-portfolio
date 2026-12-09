@@ -1,0 +1,31 @@
+.hai-launcher{position:fixed;right:24px;bottom:24px;z-index:9998;border:0;border-radius:999px;background:#315a43;color:#fff;padding:13px 18px;box-shadow:0 12px 34px rgba(32,40,33,.22);font:600 .76rem/1 var(--mono,monospace);letter-spacing:.02em;cursor:pointer;display:flex;align-items:center;gap:10px}
+.hai-launcher:hover{background:#244b35;transform:translateY(-1px)}
+.hai-launcher:focus-visible,.hai-send:focus-visible,.hai-close:focus-visible,.hai-suggestion:focus-visible{outline:3px solid #a88542;outline-offset:3px}
+.hai-dot{width:8px;height:8px;border-radius:50%;background:#c9e2c8;box-shadow:0 0 0 4px rgba(201,226,200,.16)}
+.hai-panel{position:fixed;right:24px;bottom:84px;z-index:9999;width:min(410px,calc(100vw - 28px));height:min(620px,calc(100dvh - 112px));background:#fffefa;border:1px solid #d8dcd3;box-shadow:0 24px 80px rgba(25,38,28,.22);border-radius:12px;display:none;overflow:hidden;color:#202821;font-family:var(--sans,Arial,sans-serif)}
+.hai-panel[data-open="true"]{display:flex;flex-direction:column;animation:hai-in .18s ease-out}
+@keyframes hai-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.hai-header{display:flex;align-items:center;justify-content:space-between;padding:16px 17px;background:#f2f2eb;border-bottom:1px solid #d8dcd3}
+.hai-heading{display:flex;align-items:center;gap:11px;min-width:0}
+.hai-avatar{width:34px;height:34px;border-radius:50%;background:#315a43;color:white;display:grid;place-items:center;font:500 .75rem var(--mono,monospace)}
+.hai-title{font:600 .87rem var(--sans,Arial,sans-serif);margin:0}
+.hai-subtitle{font:500 .58rem var(--mono,monospace);color:#626b63;margin:3px 0 0;letter-spacing:.03em}
+.hai-close{border:1px solid #d8dcd3;background:transparent;color:#202821;border-radius:50%;width:31px;height:31px;cursor:pointer;font-size:1.1rem}
+.hai-disclosure{padding:9px 16px;background:#f7f5ee;color:#626b63;font-size:.65rem;line-height:1.45;border-bottom:1px solid #e7e7df}
+.hai-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.hai-message{max-width:91%;padding:11px 13px;border-radius:10px;font-size:.79rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.hai-message.assistant{align-self:flex-start;background:#f0f1eb;border:1px solid #e0e3d9}
+.hai-message.user{align-self:flex-end;background:#315a43;color:white}
+.hai-message.error{border-color:#d9a99b;background:#fbf0ec;color:#754737}
+.hai-sources{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hai-source{display:inline-block;border:1px solid #cdd8ca;border-radius:999px;padding:4px 8px;color:#315a43;font:500 .57rem var(--mono,monospace);text-decoration:none}
+.hai-source:hover{text-decoration:underline}
+.hai-suggestions{padding:0 15px 10px;display:flex;gap:6px;flex-wrap:wrap}
+.hai-suggestion{border:1px solid #d8dcd3;background:#fffefa;border-radius:999px;padding:7px 9px;font:500 .58rem var(--mono,monospace);color:#315a43;cursor:pointer}
+.hai-composer{border-top:1px solid #d8dcd3;padding:12px;display:flex;align-items:flex-end;gap:8px}
+.hai-input{flex:1;min-width:0;max-height:100px;resize:none;border:1px solid #d8dcd3;border-radius:8px;padding:10px 11px;background:white;color:#202821;font: .78rem/1.5 var(--sans,Arial,sans-serif)}
+.hai-send{border:0;border-radius:8px;background:#315a43;color:white;padding:11px 13px;font:500 .65rem var(--mono,monospace);cursor:pointer}
+.hai-send:disabled{opacity:.5;cursor:wait}
+.hai-status{padding:0 14px 9px;color:#858d84;font:500 .55rem var(--mono,monospace)}
+@media(max-width:520px){.hai-launcher{right:14px;bottom:14px}.hai-panel{right:10px;bottom:72px;width:calc(100vw - 20px);height:min(650px,calc(100dvh - 86px))}}
+@media(prefers-reduced-motion:reduce){.hai-panel[data-open="true"]{animation:none}.hai-launcher:hover{transform:none}}
