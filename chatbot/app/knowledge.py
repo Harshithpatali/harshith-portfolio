@@ -149,6 +149,8 @@ class KnowledgeBase:
         results = []
         seen = set()
         for idx in ranked:
+            if float(scores[idx]) <= 0:
+                break
             document, chunk = self.documents[idx]
             identity = (document.source, chunk[:100])
             if identity in seen:
