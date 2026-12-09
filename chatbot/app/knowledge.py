@@ -163,6 +163,33 @@ def query_category(query: str) -> str | None:
         return "project"
     return None
 
+def chunk_matches_category(document: Document, chunk: str, category: str) -> bool:
+    if document.category == category:
+        return True
+    if category == "experience":
+        return document.kind == "cv" and bool(re.search(
+            r"innodata|guest lecturer|professional experience|independent data science projects|employment",
+            chunk, re.I,
+        ))
+    if category == "education":
+        return document.kind == "cv" and bool(re.search(
+            r"education|manipal|mangalore university|b\\.sc|m\\.sc|bachelor|master",
+            chunk, re.I,
+        ))
+    if category == "skills":
+        return document.kind == "cv" and bool(re.search(
+            r"technical skills|programming|statistics|machine learning|python|postgresql",
+            chunk, re.I,
+        ))
+    if category == "certifications":
+        return document.kind == "cv" and bool(re.search(
+            r"certification|certificate|ibm machine learning|deep learning specialization",
+            chunk, re.I,
+        ))
+    if category == "project":
+        return document.kind in {"github", "portfolio"} or document.category == "project"
+    return False
+
 class KnowledgeBase:
     def __init__(self, documents: Iterable[Document]):
         self.documents: list[tuple[Document, str]] = []
