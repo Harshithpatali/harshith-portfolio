@@ -23,6 +23,17 @@ def test_search_returns_source_metadata():
     assert results[0]["source"] == "Résumé"
     assert results[0]["url"] == "https://example.com/cv"
 
+def test_experience_question_excludes_projects_and_skills():
+    kb = KnowledgeBase([
+        Document("Professional Experience: AI Evaluation Analyst at Innodata.", "Résumé · Professional Experience", "https://example.com/cv", "cv", "experience"),
+        Document("FreshRetailNet demand forecasting project with LightGBM.", "FreshRetailNet", "https://example.com/project", "github", "project"),
+        Document("Python, SQL, statistics and machine learning.", "Skills", "https://example.com/skills", "cv", "skills"),
+    ])
+    results = kb.search("Tell me about his experience", limit=5)
+    assert results
+    assert all(item["category"] == "experience" for item in results)
+    assert all("Innodata" in item["text"] for item in results)
+
 def test_tokenizer_keeps_technical_terms():
     terms = tokenize("FastAPI, PySpark, GPT-OSS 120B, PostgreSQL")
     assert "fastapi" in terms
