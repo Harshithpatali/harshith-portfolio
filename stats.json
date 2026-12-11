@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T16:59:54.897075+00:00",
+  "generated_at": "2026-12-11T18:25:17.796783+00:00",
   "profile": {
     "login": "Harshithpatali",
     "url": "https://github.com/Harshithpatali",
@@ -39,11 +39,6 @@
     }
   ],
   "contribution_days": [
-    {
-      "date": "2025-12-11",
-      "count": 0,
-      "level": "0"
-    },
     {
       "date": "2025-12-12",
       "count": 0,
@@ -1863,6 +1858,11 @@
       "date": "2026-12-10",
       "count": 110,
       "level": "1"
+    },
+    {
+      "date": "2026-12-11",
+      "count": 0,
+      "level": "0"
     }
   ],
   "top_repositories": [
@@ -1912,7 +1912,7 @@
       "url": "https://github.com/Harshithpatali/sensex-weekly-options-backtester",
       "stars": 0,
       "language": "Python",
-      "updated_at": "2026-12-10T15:23:35Z"
+      "updated_at": "2026-12-11T16:22:31Z"
     }
   ],
   "recent_repositories": [
@@ -1922,7 +1922,23 @@
       "url": "https://github.com/Harshithpatali/sensex-weekly-options-backtester",
       "stars": 0,
       "language": "Python",
-      "updated_at": "2026-12-10T15:23:35Z"
+      "updated_at": "2026-12-11T16:22:31Z"
+    },
+    {
+      "name": "Sensex_Quant_Lab",
+      "description": null,
+      "url": "https://github.com/Harshithpatali/Sensex_Quant_Lab",
+      "stars": 0,
+      "language": "Python",
+      "updated_at": "2026-12-11T06:35:25Z"
+    },
+    {
+      "name": "harshith-portfolio",
+      "description": null,
+      "url": "https://github.com/Harshithpatali/harshith-portfolio",
+      "stars": 0,
+      "language": "HTML",
+      "updated_at": "2026-12-10T16:59:59Z"
     },
     {
       "name": "financial-intelligence-agent",
@@ -1947,22 +1963,6 @@
       "stars": 0,
       "language": "Python",
       "updated_at": "2026-12-10T13:54:15Z"
-    },
-    {
-      "name": "Sensex_Quant_Lab",
-      "description": null,
-      "url": "https://github.com/Harshithpatali/Sensex_Quant_Lab",
-      "stars": 0,
-      "language": "Python",
-      "updated_at": "2026-12-10T04:04:29Z"
-    },
-    {
-      "name": "PROFITMATH-AI",
-      "description": null,
-      "url": "https://github.com/Harshithpatali/PROFITMATH-AI",
-      "stars": 0,
-      "language": "Python",
-      "updated_at": "2026-12-09T15:31:35Z"
     }
   ]
 }
