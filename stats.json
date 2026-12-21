@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T08:27:55.774561+00:00",
+  "generated_at": "2026-12-21T09:15:03.619850+00:00",
   "profile": {
     "login": "Harshithpatali",
     "url": "https://github.com/Harshithpatali",
@@ -13,7 +13,7 @@
     "forks": 0,
     "account_age_years": 2,
     "contributions_365d": 5279,
-    "current_streak_days": 2,
+    "current_streak_days": 0,
     "longest_streak_days_365d": 16
   },
   "languages": [
@@ -39,11 +39,6 @@
     }
   ],
   "contribution_days": [
-    {
-      "date": "2025-12-21",
-      "count": 0,
-      "level": "0"
-    },
     {
       "date": "2025-12-22",
       "count": 0,
@@ -1863,6 +1858,11 @@
       "date": "2026-12-20",
       "count": 0,
       "level": "0"
+    },
+    {
+      "date": "2026-12-21",
+      "count": 0,
+      "level": "0"
     }
   ],
   "top_repositories": [
@@ -1907,22 +1907,30 @@
       "updated_at": "2025-06-15T04:15:12Z"
     },
     {
-      "name": "retailgrowth-intelligence",
+      "name": "sensex-weekly-options-backtester",
       "description": null,
-      "url": "https://github.com/Harshithpatali/retailgrowth-intelligence",
+      "url": "https://github.com/Harshithpatali/sensex-weekly-options-backtester",
       "stars": 0,
-      "language": "Jupyter Notebook",
-      "updated_at": "2026-12-19T14:54:29Z"
+      "language": "Python",
+      "updated_at": "2026-12-21T07:11:53Z"
     }
   ],
   "recent_repositories": [
+    {
+      "name": "sensex-weekly-options-backtester",
+      "description": null,
+      "url": "https://github.com/Harshithpatali/sensex-weekly-options-backtester",
+      "stars": 0,
+      "language": "Python",
+      "updated_at": "2026-12-21T07:11:53Z"
+    },
     {
       "name": "retailgrowth-intelligence",
       "description": null,
       "url": "https://github.com/Harshithpatali/retailgrowth-intelligence",
       "stars": 0,
       "language": "Jupyter Notebook",
-      "updated_at": "2026-12-19T14:54:29Z"
+      "updated_at": "2026-12-20T16:15:01Z"
     },
     {
       "name": "harshith-portfolio",
@@ -1930,7 +1938,7 @@
       "url": "https://github.com/Harshithpatali/harshith-portfolio",
       "stars": 0,
       "language": "HTML",
-      "updated_at": "2026-12-19T08:10:49Z"
+      "updated_at": "2026-12-20T08:27:57Z"
     },
     {
       "name": "Sensex_Quant_Lab",
@@ -1939,14 +1947,6 @@
       "stars": 0,
       "language": "Python",
       "updated_at": "2026-12-18T18:07:21Z"
-    },
-    {
-      "name": "sensex-weekly-options-backtester",
-      "description": null,
-      "url": "https://github.com/Harshithpatali/sensex-weekly-options-backtester",
-      "stars": 0,
-      "language": "Python",
-      "updated_at": "2026-12-18T06:29:48Z"
     },
     {
       "name": "financial-intelligence-agent",
