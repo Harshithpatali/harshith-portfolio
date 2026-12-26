@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T09:14:09.895769+00:00",
+  "generated_at": "2026-12-26T08:49:46.737459+00:00",
   "profile": {
     "login": "Harshithpatali",
     "url": "https://github.com/Harshithpatali",
@@ -39,11 +39,6 @@
     }
   ],
   "contribution_days": [
-    {
-      "date": "2025-12-26",
-      "count": 0,
-      "level": "0"
-    },
     {
       "date": "2025-12-27",
       "count": 0,
@@ -1863,6 +1858,11 @@
       "date": "2026-12-25",
       "count": 0,
       "level": "0"
+    },
+    {
+      "date": "2026-12-26",
+      "count": 0,
+      "level": "0"
     }
   ],
   "top_repositories": [
@@ -1907,30 +1907,22 @@
       "updated_at": "2025-06-15T04:15:12Z"
     },
     {
-      "name": "sensex-weekly-options-backtester",
+      "name": "Sensex_Quant_Lab",
       "description": null,
-      "url": "https://github.com/Harshithpatali/sensex-weekly-options-backtester",
+      "url": "https://github.com/Harshithpatali/Sensex_Quant_Lab",
       "stars": 0,
       "language": "Python",
-      "updated_at": "2026-12-25T07:40:42Z"
+      "updated_at": "2026-12-25T19:23:18Z"
     }
   ],
   "recent_repositories": [
-    {
-      "name": "sensex-weekly-options-backtester",
-      "description": null,
-      "url": "https://github.com/Harshithpatali/sensex-weekly-options-backtester",
-      "stars": 0,
-      "language": "Python",
-      "updated_at": "2026-12-25T07:40:42Z"
-    },
     {
       "name": "Sensex_Quant_Lab",
       "description": null,
       "url": "https://github.com/Harshithpatali/Sensex_Quant_Lab",
       "stars": 0,
       "language": "Python",
-      "updated_at": "2026-12-24T19:33:43Z"
+      "updated_at": "2026-12-25T19:23:18Z"
     },
     {
       "name": "harshith-portfolio",
@@ -1938,7 +1930,15 @@
       "url": "https://github.com/Harshithpatali/harshith-portfolio",
       "stars": 0,
       "language": "HTML",
-      "updated_at": "2026-12-24T09:01:14Z"
+      "updated_at": "2026-12-25T09:14:11Z"
+    },
+    {
+      "name": "sensex-weekly-options-backtester",
+      "description": null,
+      "url": "https://github.com/Harshithpatali/sensex-weekly-options-backtester",
+      "stars": 0,
+      "language": "Python",
+      "updated_at": "2026-12-25T07:40:42Z"
     },
     {
       "name": "price-discount-intelligence",
